@@ -1,0 +1,23 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Blueprint {
+  id              String   @id @default(cuid())
+  stackSelection  Json     // e.g. { frontend: 'nextjs', backend: 'nextjs', database: 'postgres', orm: 'prisma' }
+  archParams      Json     // e.g. { concurrentUsers: 300, dataPerSec: '50mb' }
+  generationMode  String   // 'TEMPLATE' or 'AI'
+  generatedOutput String   @db.Text
+  createdAt       DateTime @default(now())
+}
+
+model StackOption {
+  id           String  @id @default(cuid())
+  category     String  // 'FRONTEND', 'BACKEND', 'DATABASE', 'ORM'
+  name         String  // e.g. 'nextjs'
+  displayName  String  // e.g. 'Next.js App Router'
+}

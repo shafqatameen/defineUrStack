@@ -39,12 +39,12 @@ export async function generateBlueprintAction(payload: GenerateBlueprintPayload)
 - **ORM**: ${ormName}
 
 ## Scaling & Architecture
-- **Total Users**: ${totalUsers.toLocaleString()}
-- **Peak Concurrent**: ${concurrentUsers.toLocaleString()}
-- **Data Throughput**: ${dataPerSec}
+- **Total Users**: ${(totalUsers || 1500).toLocaleString()}
+- **Peak Concurrent**: ${(concurrentUsers || 300).toLocaleString()}
+- **Data Throughput**: ${dataPerSec || 'Not specified'}
 
 ### Server Recommendation
-Based on the selected concurrent user load (${concurrentUsers}), a single VPS with 2-4 vCPUs and 4-8GB RAM is recommended to handle the baseline traffic efficiently using this stack.
+Based on the selected concurrent user load (${concurrentUsers || 300}), a single VPS with 2-4 vCPUs and 4-8GB RAM is recommended to handle the baseline traffic efficiently using this stack.
 
 ### Directory Structure Example
 \`\`\`text

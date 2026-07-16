@@ -29,7 +29,7 @@ export function GenerateButton() {
         orm: store.orm as string,
         totalUsers: store.totalUsers,
         concurrentUsers: store.concurrentUsers,
-        dataPerSec: store.dataPerSec,
+        dataPerSec: `${store.dataVolume} ${store.dataUnit}`,
         generationMode: store.generationMode
       })
 

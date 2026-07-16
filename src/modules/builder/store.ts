@@ -10,14 +10,15 @@ export interface BuilderState {
   // Architecture Params
   totalUsers: number
   concurrentUsers: number
-  dataPerSec: string
+  dataVolume: number
+  dataUnit: string
 
   // Mode
   generationMode: 'TEMPLATE' | 'AI'
 
   // Actions
   setStack: (category: 'frontend' | 'backend' | 'database' | 'orm', value: string) => void
-  setArchParam: (param: 'totalUsers' | 'concurrentUsers' | 'dataPerSec', value: any) => void
+  setArchParam: (param: 'totalUsers' | 'concurrentUsers' | 'dataVolume' | 'dataUnit', value: any) => void
   setGenerationMode: (mode: 'TEMPLATE' | 'AI') => void
   reset: () => void
 }
@@ -29,7 +30,8 @@ const initialState = {
   orm: null,
   totalUsers: 1500,
   concurrentUsers: 300,
-  dataPerSec: '50mb',
+  dataVolume: 50,
+  dataUnit: 'MB/s',
   generationMode: 'TEMPLATE' as const,
 }
 

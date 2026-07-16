@@ -6,9 +6,10 @@ import { Label } from "@/components/ui/label"
 import { Slider } from "@/components/ui/slider"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 
 export function ScalingConfig() {
-  const { totalUsers, concurrentUsers, dataPerSec, setArchParam } = useBuilderStore()
+  const { totalUsers, concurrentUsers, dataVolume, dataUnit, setArchParam } = useBuilderStore()
 
   return (
     <div className="grid grid-cols-1 gap-6">
@@ -31,8 +32,8 @@ export function ScalingConfig() {
               min={100}
               max={1000000}
               step={100}
-              value={[totalUsers || 1500]}
-              onValueChange={(val) => setArchParam('totalUsers', val[0])}
+              value={totalUsers ? [totalUsers] : [1500]}
+              onValueChange={(val) => setArchParam('totalUsers', Array.isArray(val) ? val[0] : val)}
             />
           </div>
 
@@ -46,21 +47,38 @@ export function ScalingConfig() {
               min={10}
               max={100000}
               step={10}
-              value={[concurrentUsers || 300]}
-              onValueChange={(val) => setArchParam('concurrentUsers', val[0])}
+              value={concurrentUsers ? [concurrentUsers] : [300]}
+              onValueChange={(val) => setArchParam('concurrentUsers', Array.isArray(val) ? val[0] : val)}
             />
           </div>
 
           <div className="space-y-4">
-            <Label htmlFor="data-per-sec">Data Processed Per Second</Label>
-            <Input 
-              id="data-per-sec"
-              placeholder="e.g. 50mb, 1gb, 10k rows" 
-              value={dataPerSec}
-              onChange={(e) => setArchParam('dataPerSec', e.target.value)}
-            />
+            <Label htmlFor="data-volume">Data Processed Per Second</Label>
+            <div className="flex gap-2">
+              <Input 
+                id="data-volume"
+                type="number"
+                min="0"
+                placeholder="e.g. 50" 
+                value={dataVolume || ""}
+                onChange={(e) => setArchParam('dataVolume', Number(e.target.value))}
+                className="flex-1"
+              />
+              <Select value={dataUnit || "MB/s"} onValueChange={(val) => setArchParam('dataUnit', val)}>
+                <SelectTrigger className="w-[120px]">
+                  <SelectValue placeholder="Unit" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="KB/s">KB/s</SelectItem>
+                  <SelectItem value="MB/s">MB/s</SelectItem>
+                  <SelectItem value="GB/s">GB/s</SelectItem>
+                  <SelectItem value="Rows/s">Rows/s</SelectItem>
+                  <SelectItem value="Reqs/s">Reqs/s</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
             <p className="text-sm text-muted-foreground">
-              Describe the data throughput (e.g., "50mb/s image uploads", "1000 db writes/sec")
+              Describe the data throughput (e.g., "50 MB/s image uploads", "1000 Rows/s db writes")
             </p>
           </div>
 

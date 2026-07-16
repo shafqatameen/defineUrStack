@@ -25,7 +25,14 @@ export function ScalingConfig() {
           <div className="space-y-4">
             <div className="flex justify-between items-center">
               <Label htmlFor="total-users">Total Registered Users</Label>
-              <Badge variant="secondary">{(totalUsers || 1500).toLocaleString()}</Badge>
+              <Input 
+                id="total-users-input"
+                type="number"
+                min="0"
+                value={totalUsers || ""}
+                onChange={(e) => setArchParam('totalUsers', Number(e.target.value))}
+                className="w-28 h-8 text-right font-medium"
+              />
             </div>
             <Slider
               id="total-users"
@@ -40,7 +47,14 @@ export function ScalingConfig() {
           <div className="space-y-4">
             <div className="flex justify-between items-center">
               <Label htmlFor="concurrent-users">Peak Concurrent Users (Active at once)</Label>
-              <Badge variant="secondary">{(concurrentUsers || 300).toLocaleString()}</Badge>
+              <Input 
+                id="concurrent-users-input"
+                type="number"
+                min="0"
+                value={concurrentUsers || ""}
+                onChange={(e) => setArchParam('concurrentUsers', Number(e.target.value))}
+                className="w-28 h-8 text-right font-medium"
+              />
             </div>
             <Slider
               id="concurrent-users"

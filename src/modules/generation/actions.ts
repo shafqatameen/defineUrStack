@@ -3,6 +3,12 @@
 import { prisma } from "@/lib/prisma"
 import { TECH_STACKS } from "@/lib/constants"
 import { revalidatePath } from "next/cache"
+import { generateText } from 'ai'
+import { createGoogleGenerativeAI } from '@ai-sdk/google'
+
+const google = createGoogleGenerativeAI({
+  apiKey: process.env.GEMINI_API_KEY
+})
 
 type GenerateBlueprintPayload = {
   frontend: string
@@ -58,14 +64,41 @@ project-root/
 > Note: This was generated instantly using Template Mode. Try AI Mode for a comprehensive deep-dive!
 `
   } else {
-    // TODO: AI Generation logic. For MVP, we will simulate or just return a placeholder.
-    generatedOutput = `# AI Generated Production Blueprint
-    
-*(LLM Integration Pending...)* 
+    try {
+      const prompt = `You are an expert full-stack Enterprise Software Architect and DevOps Engineer.
+Your task is to design a highly scalable, production-ready full-stack application blueprint.
 
-You selected ${frontendName}, ${backendName}, ${dbName}, and ${ormName}.
-The AI will generate a highly customized architecture guide based on your throughput of ${dataPerSec}.
-`
+The application logic must be generated according to the following strict technical stack and architectural parameters:
+
+## 1. PROJECT META & CORE REQUIREMENTS
+*   **Total User Base Capacity:** ${totalUsers || 1500} registered users.
+*   **Peak Target Load:** ${concurrentUsers || 300} active concurrent users hitting the system simultaneously.
+*   **Data Processing:** ${dataPerSec || 'Not specified'}
+
+## 2. ARCHITECTURAL TECH STACK SPECIFICATIONS
+*   **Frontend Layer:** ${frontendName}
+*   **Backend Layer:** ${backendName}
+*   **Database:** ${dbName}
+*   **ORM:** ${ormName}
+
+Write a comprehensive production blueprint in Markdown format. Ensure you include:
+1. An Executive Summary.
+2. A detailed breakdown of how each technology choice should be configured for the specified load.
+3. Specific Server/Cloud infrastructure sizing recommendations.
+4. An idealized Folder/Directory Structure block.
+
+Make it sound extremely professional, highly actionable, and tailored exactly to these parameters.`
+
+      const { text } = await generateText({
+        model: google('gemini-2.5-flash'),
+        prompt: prompt,
+      })
+      
+      generatedOutput = text
+    } catch (error) {
+      console.error("AI Generation failed:", error)
+      generatedOutput = `> **Error:** The AI generation failed. Please check your API key and try again.\n\n`
+    }
   }
 
   // 3. Save to Database

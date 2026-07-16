@@ -24,14 +24,14 @@ export function ScalingConfig() {
           <div className="space-y-4">
             <div className="flex justify-between items-center">
               <Label htmlFor="total-users">Total Registered Users</Label>
-              <Badge variant="secondary">{totalUsers.toLocaleString()}</Badge>
+              <Badge variant="secondary">{(totalUsers || 1500).toLocaleString()}</Badge>
             </div>
             <Slider
               id="total-users"
               min={100}
               max={1000000}
               step={100}
-              value={[totalUsers]}
+              value={[totalUsers || 1500]}
               onValueChange={(val) => setArchParam('totalUsers', val[0])}
             />
           </div>
@@ -39,14 +39,14 @@ export function ScalingConfig() {
           <div className="space-y-4">
             <div className="flex justify-between items-center">
               <Label htmlFor="concurrent-users">Peak Concurrent Users (Active at once)</Label>
-              <Badge variant="secondary">{concurrentUsers.toLocaleString()}</Badge>
+              <Badge variant="secondary">{(concurrentUsers || 300).toLocaleString()}</Badge>
             </div>
             <Slider
               id="concurrent-users"
               min={10}
               max={100000}
               step={10}
-              value={[concurrentUsers]}
+              value={[concurrentUsers || 300]}
               onValueChange={(val) => setArchParam('concurrentUsers', val[0])}
             />
           </div>

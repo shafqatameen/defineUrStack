@@ -7,9 +7,12 @@ import { Button } from "@/components/ui/button"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Loader2, Wand2, FileText } from "lucide-react"
 
+import { generateBlueprintAction } from "@/modules/generation/actions"
+
 export function GenerateButton() {
   const router = useRouter()
-  const { frontend, backend, database, orm, generationMode, setGenerationMode } = useBuilderStore()
+  const store = useBuilderStore()
+  const { frontend, backend, database, orm, generationMode, setGenerationMode } = store
   const [isGenerating, setIsGenerating] = useState(false)
 
   const isReady = frontend && backend && database && orm
@@ -18,12 +21,25 @@ export function GenerateButton() {
     if (!isReady) return
     setIsGenerating(true)
     
-    // TODO: Send data to API and redirect to /result/[id]
-    // Simulate generation delay
-    setTimeout(() => {
+    try {
+      const res = await generateBlueprintAction({
+        frontend: store.frontend as string,
+        backend: store.backend as string,
+        database: store.database as string,
+        orm: store.orm as string,
+        totalUsers: store.totalUsers,
+        concurrentUsers: store.concurrentUsers,
+        dataPerSec: store.dataPerSec,
+        generationMode: store.generationMode
+      })
+
+      if (res.success) {
+        router.push(`/result/${res.blueprintId}`)
+      }
+    } catch (error) {
+      console.error(error)
       setIsGenerating(false)
-      router.push('/result/demo')
-    }, 1500)
+    }
   }
 
   return (

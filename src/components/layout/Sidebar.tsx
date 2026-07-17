@@ -2,9 +2,10 @@ import React from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { prisma } from "@/lib/prisma";
-import { FileText, Clock, Server, Layers, Calculator, History, Cloud, Plug } from "lucide-react";
+import { FileText, Clock, Server, Layers, Calculator, History, Cloud, Plug, Sparkles } from "lucide-react";
 
 const navItems = [
+  { label: "AI Stack Recommender", href: "/ai-assistant", icon: <Sparkles className="w-4 h-4 mr-2" /> },
   { label: "Web Application", href: "/builder", icon: <Layers className="w-4 h-4 mr-2" /> },
   { label: "Mobile App", href: "/app-builder", icon: <Server className="w-4 h-4 mr-2" /> },
   { label: "Cost Estimator", href: "/cost-estimator", icon: <Calculator className="w-4 h-4 mr-2" /> },

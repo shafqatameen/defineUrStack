@@ -14,7 +14,7 @@ export const maxDuration = 30;
 export async function POST(req: Request) {
   const { messages } = await req.json();
 
-  const result = streamText({
+  const result = await streamText({
     model: openrouter('openrouter/free'),
     system: `You are an elite Principal Software Architect. Your job is to help the user choose the perfect tech stack for their web or mobile application.
     

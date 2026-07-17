@@ -1,7 +1,6 @@
 import { StackSelector } from "@/modules/builder/components/StackSelector"
 import { ScalingConfig } from "@/modules/architecture/components/ScalingConfig"
 import { GenerateButton } from "@/modules/builder/components/GenerateButton"
-
 export const metadata = {
   title: 'Stack Builder | DefineUrStack',
   description: 'Select your tech stack and architecture to generate a production blueprint.',
@@ -40,7 +39,7 @@ export default function BuilderPage() {
         </div>
 
         {/* Right Column: Generate Action & Sticky Summary */}
-        <div className="lg:col-span-1">
+        <div className="lg:col-span-1 space-y-8">
           <div className="sticky top-8">
             <GenerateButton />
           </div>

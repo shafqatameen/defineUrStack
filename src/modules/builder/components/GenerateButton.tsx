@@ -77,12 +77,12 @@ export function GenerateButton() {
         {isGenerating ? (
           <>
             <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-            Generating Blueprint...
+            Generating AI Skills...
           </>
         ) : (
           <>
             {generationMode === 'AI' ? <Wand2 className="mr-2 h-5 w-5" /> : <FileText className="mr-2 h-5 w-5" />}
-            Generate My Stack
+            Generate Instructions
           </>
         )}
       </Button>

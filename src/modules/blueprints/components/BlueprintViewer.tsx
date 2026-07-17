@@ -42,7 +42,7 @@ export function BlueprintViewer({ markdown }: { markdown: string }) {
           </Button>
         </div>
       </CardHeader>
-      <CardContent className="p-8 prose dark:prose-invert max-w-none">
+      <CardContent className="p-8 prose dark:prose-invert max-w-none [&_pre]:whitespace-pre-wrap [&_pre]:break-words [&_code]:break-words">
         <ReactMarkdown>{markdown}</ReactMarkdown>
       </CardContent>
     </Card>

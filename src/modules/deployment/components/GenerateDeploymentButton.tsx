@@ -7,6 +7,8 @@ import { Loader2, Server } from "lucide-react"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
+import { BlueprintViewer } from "@/modules/blueprints/components/BlueprintViewer"
+import { X } from "lucide-react"
 
 export function GenerateDeploymentButton() {
   const store = useBuilderStore()
@@ -19,6 +21,7 @@ export function GenerateDeploymentButton() {
   const [resultMessage, setResultMessage] = useState<string | null>(null)
   const [outputMethod, setOutputMethod] = useState("ai")
   const [workspacePath, setWorkspacePath] = useState("")
+  const [generatedMarkdown, setGeneratedMarkdown] = useState<string | null>(null)
 
   const isCoreReady = frontend && backend && database && orm
   const isDeploymentReady = hostingProvider && deliveryMethod && executionEngine
@@ -61,7 +64,10 @@ export function GenerateDeploymentButton() {
 
       if (response.ok) {
         const data = await response.json()
-        if (outputMethod === 'template') {
+        if (outputMethod === 'ai' && data.markdown) {
+          setGeneratedMarkdown(data.markdown)
+          setResultMessage("AI Deployment Architecture generated successfully!")
+        } else if (outputMethod === 'template') {
           setResultMessage("Config package downloaded!")
         } else if (outputMethod === 'local_fs') {
           setResultMessage("Scripts written to workspace path!")
@@ -80,7 +86,8 @@ export function GenerateDeploymentButton() {
   }
 
   return (
-    <div className="flex flex-col items-center gap-6 p-6 bg-card rounded-xl border shadow-sm sticky top-8">
+    <>
+      <div className="flex flex-col items-center gap-6 p-6 bg-card rounded-xl border shadow-sm sticky top-8">
       <div className="flex flex-col items-center gap-2">
         <h3 className="text-lg font-semibold">Ready to build your stack?</h3>
         <p className="text-sm text-muted-foreground text-center max-w-md">
@@ -153,5 +160,24 @@ export function GenerateDeploymentButton() {
         </p>
       )}
     </div>
+
+    {generatedMarkdown && (
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background/80 backdrop-blur-sm animate-in fade-in duration-200">
+        <div className="relative w-full max-w-5xl max-h-[90vh] overflow-hidden rounded-xl shadow-2xl flex flex-col border">
+          <Button 
+            variant="outline" 
+            size="icon" 
+            className="absolute top-4 right-4 z-50 rounded-full shadow-md bg-background/80 backdrop-blur-md"
+            onClick={() => setGeneratedMarkdown(null)}
+          >
+            <X className="h-4 w-4" />
+          </Button>
+          <div className="w-full h-full overflow-auto bg-card rounded-xl">
+            <BlueprintViewer markdown={generatedMarkdown} />
+          </div>
+        </div>
+      </div>
+    )}
+    </>
   )
 }

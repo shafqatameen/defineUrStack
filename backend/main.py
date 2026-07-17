@@ -20,9 +20,68 @@ async def check_compatibility(state: StackState):
     """
     return evaluate_compatibility(state)
 
+import os
+import httpx
+from dotenv import load_dotenv
+
+# Load environment variables from the parent directory
+load_dotenv(dotenv_path="../.env")
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
+
 @app.post("/api/deploy-pipeline")
 async def generate_deployment_pipeline(req: PipelineRequest):
     print(f"Generating scripts for {req.deployment.hostingProvider} using {req.deployment.executionEngine}...")
     
-    # In a real app, you would dynamically generate Terraform/Docker scripts here based on the req
+    if req.deployment.output_method == 'ai':
+        if not OPENROUTER_API_KEY:
+            return {"message": "Error: OPENROUTER_API_KEY not found in .env file."}
+        
+        prompt = f"""You are an expert DevOps Architect. Generate a highly detailed Markdown instruction file (a 'SKILL.md') that explains exactly how to deploy the user's application.
+        
+Core Stack:
+- Frontend: {req.stack.frontend}
+- Backend: {req.stack.backend}
+- Database: {req.stack.database}
+- ORM: {req.stack.orm}
+
+Deployment Architecture:
+- Hosting Provider: {req.deployment.hostingProvider}
+- CI/CD Delivery Method: {req.deployment.deliveryMethod}
+- Execution Engine: {req.deployment.executionEngine}
+
+Scale Requirements:
+- Total Users: {req.scale.totalUsers}
+- Concurrent Users: {req.scale.concurrentUsers}
+- Data Volume: {req.scale.dataVolume} {req.scale.dataUnit}
+
+Generate a comprehensive guide including best practices, potential pitfalls, and exact steps to build the CI/CD pipeline and configure the execution engine on this specific hosting provider."""
+
+        async with httpx.AsyncClient() as client:
+            try:
+                response = await client.post(
+                    "https://openrouter.ai/api/v1/chat/completions",
+                    headers={
+                        "Authorization": f"Bearer {OPENROUTER_API_KEY}",
+                        "Content-Type": "application/json"
+                    },
+                    json={
+                        "model": "openrouter/free",
+                        "messages": [{"role": "user", "content": prompt}],
+                        "max_tokens": 3000
+                    },
+                    timeout=30.0
+                )
+                response.raise_for_status()
+                data = response.json()
+                markdown_output = data["choices"][0]["message"]["content"]
+                
+                return {
+                    "message": "AI Deployment Architecture generated successfully!",
+                    "markdown": markdown_output
+                }
+            except Exception as e:
+                print(f"OpenRouter API error: {e}")
+                return {"message": "Error connecting to AI service."}
+
+    # Fallback for template or local_fs
     return {"message": f"Deployment scripts generated successfully for {req.deployment.hostingProvider}!"}

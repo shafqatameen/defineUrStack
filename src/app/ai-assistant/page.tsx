@@ -116,14 +116,14 @@ export default function AIAssistantPage() {
           <form onSubmit={handleSubmit} className="flex gap-3">
             <input
               type="text"
-              value={input}
+              value={input || ''}
               onChange={handleInputChange}
               placeholder="Describe your app idea..."
               className="flex-1 bg-neutral-900 border border-neutral-800 text-white rounded-xl px-4 py-3 focus:outline-none focus:border-primary transition-colors"
             />
             <button
               type="submit"
-              disabled={isLoading || !input.trim()}
+              disabled={isLoading || !(input || '').trim()}
               className="bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed rounded-xl px-4 py-3 transition-colors flex items-center justify-center"
             >
               <Send className="w-5 h-5" />

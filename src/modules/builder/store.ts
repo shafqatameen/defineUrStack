@@ -109,7 +109,7 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
   checkCompatibility: async (mode) => {
     const state = get()
     try {
-      const response = await fetch('http://localhost:8000/api/compatibility', {
+      const response = await fetch('http://127.0.0.1:8000/api/compatibility', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

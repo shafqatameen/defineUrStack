@@ -57,3 +57,25 @@ def evaluate_compatibility(state: StackState) -> CompatibilityResponse:
             restrictions["backend"] = ["firebase"]
             
     return CompatibilityResponse(compatible_options=restrictions)
+
+class StackPayload(BaseModel):
+    frontend: str
+    backend: str
+    database: str
+    orm: str
+
+class DeploymentPayload(BaseModel):
+    hostingProvider: str
+    deliveryMethod: str
+    executionEngine: str
+
+class ScalePayload(BaseModel):
+    totalUsers: int
+    concurrentUsers: int
+    dataVolume: int
+    dataUnit: str
+
+class PipelineRequest(BaseModel):
+    stack: StackPayload
+    deployment: DeploymentPayload
+    scale: ScalePayload

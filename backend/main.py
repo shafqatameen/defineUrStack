@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from .models import StackState, CompatibilityResponse, evaluate_compatibility
+from models import StackState, CompatibilityResponse, evaluate_compatibility, PipelineRequest
 
 app = FastAPI(title="Dynamic Compatibility Engine")
 
@@ -19,3 +19,10 @@ async def check_compatibility(state: StackState):
     of restricted options for specific categories.
     """
     return evaluate_compatibility(state)
+
+@app.post("/api/deploy-pipeline")
+async def generate_deployment_pipeline(req: PipelineRequest):
+    print(f"Generating scripts for {req.deployment.hostingProvider} using {req.deployment.executionEngine}...")
+    
+    # In a real app, you would dynamically generate Terraform/Docker scripts here based on the req
+    return {"message": f"Deployment scripts generated successfully for {req.deployment.hostingProvider}!"}

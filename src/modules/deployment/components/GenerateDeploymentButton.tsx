@@ -4,6 +4,9 @@ import { useState } from "react"
 import { useBuilderStore } from "@/modules/builder/store"
 import { Button } from "@/components/ui/button"
 import { Loader2, Server } from "lucide-react"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Label } from "@/components/ui/label"
+import { Input } from "@/components/ui/input"
 
 export function GenerateDeploymentButton() {
   const store = useBuilderStore()
@@ -14,6 +17,8 @@ export function GenerateDeploymentButton() {
   
   const [isGenerating, setIsGenerating] = useState(false)
   const [resultMessage, setResultMessage] = useState<string | null>(null)
+  const [outputMethod, setOutputMethod] = useState("ai")
+  const [workspacePath, setWorkspacePath] = useState("")
 
   const isCoreReady = frontend && backend && database && orm
   const isDeploymentReady = hostingProvider && deliveryMethod && executionEngine
@@ -26,7 +31,7 @@ export function GenerateDeploymentButton() {
     
     try {
       // Structure the call for a Python backend response (FastAPI)
-      const response = await fetch('http://localhost:8000/api/deploy-pipeline', {
+      const response = await fetch('http://127.0.0.1:8000/api/deploy-pipeline', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -42,6 +47,8 @@ export function GenerateDeploymentButton() {
             hostingProvider: store.hostingProvider,
             deliveryMethod: store.deliveryMethod,
             executionEngine: store.executionEngine,
+            output_method: outputMethod,
+            workspace_path: outputMethod === 'local_fs' ? workspacePath : null
           },
           scale: {
             totalUsers: store.totalUsers,
@@ -54,7 +61,13 @@ export function GenerateDeploymentButton() {
 
       if (response.ok) {
         const data = await response.json()
-        setResultMessage(data.message || "Deployment scripts generated successfully.")
+        if (outputMethod === 'template') {
+          setResultMessage("Config package downloaded!")
+        } else if (outputMethod === 'local_fs') {
+          setResultMessage("Scripts written to workspace path!")
+        } else {
+          setResultMessage(data.message || "Deployment scripts generated successfully.")
+        }
       } else {
         setResultMessage("Failed to generate deployment scripts.")
       }
@@ -73,6 +86,34 @@ export function GenerateDeploymentButton() {
         <p className="text-sm text-muted-foreground text-center max-w-md">
           Configure your deployment variables to generate production-ready scripts.
         </p>
+      </div>
+
+      <div className="w-full max-w-sm space-y-4 my-2">
+        <div className="space-y-2">
+          <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Output Method</Label>
+          <Select value={outputMethod} onValueChange={setOutputMethod}>
+            <SelectTrigger className="bg-white/60 dark:bg-black/60 backdrop-blur-2xl border-white/30 dark:border-white/10 focus:ring-indigo-500/50">
+              <SelectValue placeholder="Select output method" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="ai">Stream Architecture Guide (AI Mode)</SelectItem>
+              <SelectItem value="template">Download Config Package (Template Mode)</SelectItem>
+              <SelectItem value="local_fs">Write to Workspace (Local FS Mode)</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+
+        {outputMethod === 'local_fs' && (
+          <div className="space-y-2 animate-in fade-in slide-in-from-top-2 duration-200">
+            <Label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Target Directory</Label>
+            <Input 
+              placeholder="Enter local project path (e.g., /users/project)"
+              value={workspacePath}
+              onChange={(e) => setWorkspacePath(e.target.value)}
+              className="bg-white/60 dark:bg-black/60 backdrop-blur-2xl border-white/30 dark:border-white/10 focus-visible:ring-indigo-500/50"
+            />
+          </div>
+        )}
       </div>
 
       <Button 

@@ -45,13 +45,15 @@ export default function AIAssistantPage() {
       </div>
 
       {/* Chat Area */}
-      <Card className="flex-1 bg-black/40 backdrop-blur-xl border-white/10 shadow-2xl flex flex-col overflow-hidden">
-        <div className="flex-1 overflow-y-auto p-6 space-y-6">
+      <Card className="flex-1 bg-white border border-border shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col overflow-hidden rounded-2xl">
+        <div className="flex-1 overflow-y-auto p-6 space-y-6 scrollbar-thin scrollbar-thumb-neutral-200 scrollbar-track-transparent">
           {messages.length === 0 && (
-            <div className="h-full flex flex-col items-center justify-center text-center opacity-50">
-              <Bot className="w-16 h-16 mb-4" />
-              <p className="text-lg font-medium">Hello! What are we building today?</p>
-              <p className="text-sm">E.g., "I want to build a social media app for pets"</p>
+            <div className="h-full flex flex-col items-center justify-center text-center opacity-60">
+              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                <Bot className="w-8 h-8 text-primary" />
+              </div>
+              <p className="text-xl font-bold text-foreground">Hello! What are we building today?</p>
+              <p className="text-sm text-muted-foreground mt-2">E.g., "I want to build a social media app for pets"</p>
             </div>
           )}
 
@@ -63,7 +65,7 @@ export default function AIAssistantPage() {
                 </div>
               )}
               
-              <div className={`max-w-[80%] rounded-2xl p-4 ${m.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-neutral-900 border border-neutral-800 text-neutral-100'}`}>
+              <div className={`max-w-[80%] rounded-2xl p-4 shadow-sm ${m.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-neutral-50 border border-neutral-100 text-foreground'}`}>
                 {m.content}
                 
                 {m.toolInvocations?.map((toolInvocation) => {
@@ -92,8 +94,8 @@ export default function AIAssistantPage() {
               </div>
 
               {m.role === 'user' && (
-                <div className="w-8 h-8 rounded-full bg-neutral-700 flex items-center justify-center shrink-0">
-                  <User className="w-5 h-5 text-white" />
+                <div className="w-8 h-8 rounded-full bg-neutral-200 flex items-center justify-center shrink-0">
+                  <User className="w-5 h-5 text-neutral-600" />
                 </div>
               )}
             </div>
@@ -103,7 +105,7 @@ export default function AIAssistantPage() {
                <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
                   <Bot className="w-5 h-5 text-primary animate-pulse" />
                 </div>
-                <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-4 text-neutral-400">
+                <div className="bg-neutral-50 border border-neutral-100 rounded-2xl p-4 text-muted-foreground shadow-sm">
                   Thinking...
                 </div>
             </div>
@@ -112,14 +114,14 @@ export default function AIAssistantPage() {
         </div>
 
         {/* Input Area */}
-        <div className="p-4 border-t border-white/10 bg-neutral-950">
+        <div className="p-4 border-t border-border bg-neutral-50/50">
           <form onSubmit={handleSubmit} className="flex gap-3">
             <input
               type="text"
               value={input || ''}
               onChange={handleInputChange}
               placeholder="Describe your app idea..."
-              className="flex-1 bg-neutral-900 border border-neutral-800 text-white rounded-xl px-4 py-3 focus:outline-none focus:border-primary transition-colors"
+              className="flex-1 bg-white border border-neutral-200 text-foreground rounded-xl px-4 py-3 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
             />
             <button
               type="submit"

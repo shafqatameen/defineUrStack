@@ -3,6 +3,7 @@
 import React from "react"
 import { clsx } from "clsx"
 import { useBuilderStore } from "../store"
+import { InfoTooltip } from "@/components/ui/info-tooltip"
 
 interface TierSelectorProps {
   mode: 'web' | 'app'
@@ -16,6 +17,7 @@ export const TierSelector: React.FC<TierSelectorProps> = ({ mode }) => {
       <h2 className="text-xl font-bold tracking-tight mb-4 flex items-center gap-2">
         <span className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 text-sm">✦</span>
         Architecture Tier
+        <InfoTooltip content={tier === "Hobbyist" ? "We have auto-selected a free-tier optimized stack. While in Hobbyist mode, paid and enterprise options are disabled in the dropdowns." : "Full control. Select any custom combination of frameworks, databases, and infrastructure."} />
       </h2>
       <div className="flex p-1 bg-black/20 border border-white/10 rounded-lg max-w-fit">
         <button
@@ -41,11 +43,6 @@ export const TierSelector: React.FC<TierSelectorProps> = ({ mode }) => {
           Production / Dedicated
         </button>
       </div>
-      <p className="text-sm text-muted-foreground mt-3 max-w-2xl">
-        {tier === "Hobbyist" 
-          ? "We have auto-selected a free-tier optimized stack. While in Hobbyist mode, paid and enterprise options are disabled in the dropdowns."
-          : "Full control. Select any custom combination of frameworks, databases, and infrastructure."}
-      </p>
     </div>
   )
 }

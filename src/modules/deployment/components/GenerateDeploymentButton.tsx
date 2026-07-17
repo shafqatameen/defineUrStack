@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
 import { BlueprintViewer } from "@/modules/blueprints/components/BlueprintViewer"
 import { X } from "lucide-react"
+import { InfoTooltip } from "@/components/ui/info-tooltip"
 
 export function GenerateDeploymentButton() {
   const store = useBuilderStore()
@@ -89,10 +90,10 @@ export function GenerateDeploymentButton() {
     <>
       <div className="flex flex-col items-center gap-6 p-6 bg-card rounded-xl border shadow-sm sticky top-8">
       <div className="flex flex-col items-center gap-2">
-        <h3 className="text-lg font-semibold">Ready to build your stack?</h3>
-        <p className="text-sm text-muted-foreground text-center max-w-md">
-          Configure your deployment variables to generate production-ready scripts.
-        </p>
+        <h3 className="text-lg font-semibold flex items-center">
+          Ready to build your stack?
+          <InfoTooltip content="Configure your deployment variables to generate production-ready scripts." />
+        </h3>
       </div>
 
       <div className="w-full max-w-sm space-y-4 my-2">

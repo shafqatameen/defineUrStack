@@ -12,6 +12,7 @@ model Blueprint {
   archParams      Json     // e.g. { concurrentUsers: 300, dataPerSec: '50mb' }
   generationMode  String   // 'TEMPLATE' or 'AI'
   generatedOutput String   @db.Text
+  isStarred       Boolean  @default(false)
   createdAt       DateTime @default(now())
 }
 

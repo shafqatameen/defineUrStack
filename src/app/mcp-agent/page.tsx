@@ -1,8 +1,8 @@
 import React from 'react';
-import { Plug, Sparkles, Terminal, Info, Server, Copy } from "lucide-react";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
+import { Plug, Sparkles, Terminal, Server, Copy } from "lucide-react";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { InfoTooltip } from "@/components/ui/info-tooltip";
 
 export default function McpAgentPage() {
   return (
@@ -15,12 +15,7 @@ export default function McpAgentPage() {
         </h1>
         <div className="text-xl text-muted-foreground flex items-center gap-2">
           Elevate your local IDE with native access to our architecture engines via MCP.
-          <Tooltip>
-            <TooltipTrigger><Info className="w-5 h-5 text-muted-foreground hover:text-[#F26522] transition-colors cursor-help" /></TooltipTrigger>
-            <TooltipContent className="max-w-xs">
-              <p>The Model Context Protocol (MCP) enables your AI agents to directly call our scaffolding and sizing tools, injecting generated infrastructure right into your local files.</p>
-            </TooltipContent>
-          </Tooltip>
+          <InfoTooltip content="The Model Context Protocol (MCP) enables your AI agents to directly call our scaffolding and sizing tools, injecting generated infrastructure right into your local files." />
         </div>
       </div>
 
@@ -33,12 +28,10 @@ export default function McpAgentPage() {
               <CardTitle className="text-2xl flex items-center gap-2">
                 <Terminal className="w-6 h-6" />
                 Standard IO (Local)
+                <InfoTooltip content="Connect Cursor or Windsurf directly to the local Python process. This method runs the MCP server locally in your workspace, allowing the agent full access to read our templates directly." />
               </CardTitle>
               <Badge variant="outline" className="bg-[#F26522]/10 text-[#F26522] border-[#F26522]/20">Recommended</Badge>
             </div>
-            <CardDescription>
-              Connect Cursor or Windsurf directly to the local Python process.
-            </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="bg-[#0D1117] border border-border/40 rounded-lg p-4 font-mono text-sm text-gray-300 relative group overflow-hidden">
@@ -48,9 +41,6 @@ export default function McpAgentPage() {
                 <span className="text-green-400">"args": ["-m", "backend.run_mcp_stdio"]</span>
               </div>
             </div>
-            <p className="text-sm text-muted-foreground pt-2 flex items-center gap-2">
-              This method runs the MCP server locally in your workspace, allowing the agent full access to read our templates directly.
-            </p>
           </CardContent>
         </Card>
 
@@ -60,10 +50,8 @@ export default function McpAgentPage() {
             <CardTitle className="text-2xl flex items-center gap-2">
               <Server className="w-6 h-6" />
               Server-Sent Events (SSE)
+              <InfoTooltip content="Connect to our running FastAPI backend via HTTP streams. Best if you are already running the FastAPI backend via uvicorn. The agent communicates over HTTP." />
             </CardTitle>
-            <CardDescription>
-              Connect to our running FastAPI backend via HTTP streams.
-            </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="bg-[#0D1117] border border-border/40 rounded-lg p-4 font-mono text-sm text-gray-300 relative group overflow-hidden">
@@ -72,9 +60,6 @@ export default function McpAgentPage() {
                 <span className="text-blue-400">http://localhost:8000/mcp/sse</span>
               </div>
             </div>
-            <p className="text-sm text-muted-foreground pt-2">
-              Best if you are already running the FastAPI backend via <code className="bg-muted px-1 rounded">uvicorn</code>. The agent communicates over HTTP.
-            </p>
           </CardContent>
         </Card>
 
@@ -87,24 +72,22 @@ export default function McpAgentPage() {
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="p-4 border border-[#F26522]/10 rounded-lg bg-card/20 hover:bg-[#F26522]/5 transition-colors">
-            <h4 className="font-bold text-lg mb-2">scaffold_stack</h4>
-            <p className="text-sm text-muted-foreground">Generates exact file contents (like docker-compose.yml) natively into your IDE.</p>
+            <h4 className="font-bold text-lg mb-2 flex items-center gap-1">
+              scaffold_stack
+              <InfoTooltip content="Generates exact file contents (like docker-compose.yml) natively into your IDE." />
+            </h4>
           </div>
           <div className="p-4 border border-[#F26522]/10 rounded-lg bg-card/20 hover:bg-[#F26522]/5 transition-colors">
-            <h4 className="font-bold text-lg mb-2">calculate_infrastructure</h4>
-            <p className="text-sm text-muted-foreground">Computes vCPUs, RAM, and exact Nginx proxy configs based on scale.</p>
+            <h4 className="font-bold text-lg mb-2 flex items-center gap-1">
+              calculate_infrastructure
+              <InfoTooltip content="Computes vCPUs, RAM, and exact Nginx proxy configs based on scale." />
+            </h4>
           </div>
           <div className="p-4 border border-[#F26522]/10 rounded-lg bg-card/20 hover:bg-[#F26522]/5 transition-colors">
             <h4 className="font-bold text-lg mb-2 flex items-center gap-1">
               Next.js Guidelines
-              <Tooltip>
-                <TooltipTrigger><Info className="w-4 h-4 text-muted-foreground hover:text-[#F26522] cursor-help" /></TooltipTrigger>
-                <TooltipContent>
-                  <p>Loaded directly as a context resource so the agent learns your rules instantly.</p>
-                </TooltipContent>
-              </Tooltip>
+              <InfoTooltip content="Exposes a native MCP Resource containing our architecture standards for context. Loaded directly as a context resource so the agent learns your rules instantly." />
             </h4>
-            <p className="text-sm text-muted-foreground">Exposes a native MCP Resource containing our architecture standards for context.</p>
           </div>
         </div>
       </div>

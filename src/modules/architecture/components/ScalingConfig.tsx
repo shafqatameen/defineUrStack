@@ -7,6 +7,7 @@ import { Slider } from "@/components/ui/slider"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { InfoTooltip } from "@/components/ui/info-tooltip"
 
 export function ScalingConfig() {
   const { totalUsers, concurrentUsers, dataVolume, dataUnit, setArchParam } = useBuilderStore()
@@ -15,10 +16,10 @@ export function ScalingConfig() {
     <div className="grid grid-cols-1 gap-6">
       <Card>
         <CardHeader>
-          <CardTitle>Architecture & Scaling</CardTitle>
-          <CardDescription>
-            Define the load parameters for your application. The AI will use these to recommend specific server sizes and caching strategies.
-          </CardDescription>
+          <CardTitle className="flex items-center">
+            Architecture & Scaling
+            <InfoTooltip content="Define the load parameters for your application. The AI will use these to recommend specific server sizes and caching strategies." />
+          </CardTitle>
         </CardHeader>
         <CardContent className="space-y-8">
           
@@ -67,7 +68,10 @@ export function ScalingConfig() {
           </div>
 
           <div className="space-y-4">
-            <Label htmlFor="data-volume">Data Processed Per Second</Label>
+            <Label htmlFor="data-volume" className="flex items-center">
+              Data Processed Per Second
+              <InfoTooltip content="Describe the data throughput (e.g., '50 MB/s image uploads', '1000 Rows/s db writes')" />
+            </Label>
             <div className="flex gap-2">
               <Input 
                 id="data-volume"
@@ -91,9 +95,6 @@ export function ScalingConfig() {
                 </SelectContent>
               </Select>
             </div>
-            <p className="text-sm text-muted-foreground">
-              Describe the data throughput (e.g., "50 MB/s image uploads", "1000 Rows/s db writes")
-            </p>
           </div>
 
         </CardContent>

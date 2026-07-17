@@ -3,7 +3,8 @@
 import React, { useState } from "react";
 import { clsx } from "clsx";
 import { Info } from "lucide-react";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from "@/components/ui/tooltip";
+import { InfoTooltip } from "@/components/ui/info-tooltip";
 
 type Provider = "AWS" | "DigitalOcean" | "Hetzner" | "GCP";
 type Tier = "Hobbyist" | "Production";
@@ -62,7 +63,10 @@ export const CostEstimatorDashboard: React.FC = () => {
             {/* vCPU */}
             <div className="space-y-3">
               <div className="flex justify-between items-center">
-                <label className="text-sm text-neutral-400 font-medium">vCPU Cores</label>
+                <label className="text-sm text-neutral-400 font-medium flex items-center">
+                  vCPU Cores
+                  <InfoTooltip content="The number of virtual processor cores allocated to handle your application's computing tasks and logic execution." />
+                </label>
                 <input 
                   type="number" 
                   min="1" max="128" 
@@ -83,7 +87,10 @@ export const CostEstimatorDashboard: React.FC = () => {
             {/* RAM */}
             <div className="space-y-3">
               <div className="flex justify-between items-center">
-                <label className="text-sm text-neutral-400 font-medium">RAM (GB)</label>
+                <label className="text-sm text-neutral-400 font-medium flex items-center">
+                  RAM (GB)
+                  <InfoTooltip content="Random Access Memory required to keep your application backend running smoothly and handle active user sessions concurrently." />
+                </label>
                 <input 
                   type="number" 
                   min="1" max="512" 
@@ -104,7 +111,10 @@ export const CostEstimatorDashboard: React.FC = () => {
             {/* Storage */}
             <div className="space-y-3">
               <div className="flex justify-between items-center">
-                <label className="text-sm text-neutral-400 font-medium">Storage (GB NVMe)</label>
+                <label className="text-sm text-neutral-400 font-medium flex items-center">
+                  Storage (SSD)
+                  <InfoTooltip content="High-speed solid-state disk space allocated for your operating system, application files, and core database storage." />
+                </label>
                 <input 
                   type="number" 
                   min="10" max="10000" 
@@ -125,7 +135,10 @@ export const CostEstimatorDashboard: React.FC = () => {
             {/* Bandwidth */}
             <div className="space-y-3">
               <div className="flex justify-between items-center">
-                <label className="text-sm text-neutral-400 font-medium">Bandwidth (GB/mo)</label>
+                <label className="text-sm text-neutral-400 font-medium flex items-center">
+                  Bandwidth (Egress)
+                  <InfoTooltip content="The volume of data transferred out from your host server to users' browsers per month. Exceeding limits may incur egress fees." />
+                </label>
                 <input 
                   type="number" 
                   min="100" max="50000" 
@@ -148,14 +161,16 @@ export const CostEstimatorDashboard: React.FC = () => {
         {/* Pricing Matrix Output */}
         <div className="bg-[#0b0b0c]/80 backdrop-blur-xl border border-neutral-800 p-6 rounded-2xl shadow-2xl">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold text-white tracking-tight flex items-center gap-2">
+            <h2 className="text-2xl font-bold text-white tracking-tight flex items-center">
               Real-time Cost Comparison
-              <Tooltip>
-                <TooltipTrigger><Info className="w-5 h-5 text-neutral-500 hover:text-white cursor-help" /></TooltipTrigger>
-                <TooltipContent>
-                  <p>Estimated monthly costs based on standard listed rates. Does not include free-tier limits.</p>
-                </TooltipContent>
-              </Tooltip>
+              <TooltipProvider delay={200}>
+                <Tooltip>
+                  <TooltipTrigger className="ml-2 focus:outline-none"><Info className="w-5 h-5 text-neutral-500 hover:text-white cursor-help" /></TooltipTrigger>
+                  <TooltipContent>
+                    <p>Estimated monthly costs based on standard listed rates. Does not include free-tier limits.</p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
             </h2>
           </div>
 
@@ -234,20 +249,20 @@ export const CostEstimatorDashboard: React.FC = () => {
                 </button>
               </div>
 
-              <div className="min-h-[100px]">
+              <div className="mb-4">
                 {tier === "Hobbyist" ? (
                   <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
-                    <h3 className="text-base font-bold text-neutral-200 mb-2">Free-Tier Optimized</h3>
-                    <p className="text-sm text-neutral-400 leading-relaxed">
-                      We recommend <strong className="text-white">Vercel (Free)</strong> for frontend and <strong className="text-white">Supabase (Free)</strong> for PostgreSQL. Ideal for MVPs and side projects with zero upfront cost.
-                    </p>
+                    <h3 className="text-base font-bold text-neutral-200 flex items-center gap-1">
+                      Free-Tier Optimized
+                      <InfoTooltip content="We recommend Vercel (Free) for frontend and Supabase (Free) for PostgreSQL. Ideal for MVPs and side projects with zero upfront cost." />
+                    </h3>
                   </div>
                 ) : (
                   <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
-                    <h3 className="text-base font-bold text-purple-400 mb-2">High-Availability Architecture</h3>
-                    <p className="text-sm text-neutral-400 leading-relaxed">
-                      Multi-region layouts with auto-scaling groups, Read Replicas, and dedicated instances. Designed for scale, reliability, and guaranteed uptime.
-                    </p>
+                    <h3 className="text-base font-bold text-purple-400 flex items-center gap-1">
+                      High-Availability Architecture
+                      <InfoTooltip content="Multi-region layouts with auto-scaling groups, Read Replicas, and dedicated instances. Designed for scale, reliability, and guaranteed uptime." />
+                    </h3>
                   </div>
                 )}
               </div>
@@ -263,7 +278,10 @@ export const CostEstimatorDashboard: React.FC = () => {
                 
                 <div className="mb-4">
                   <div className="flex justify-between items-center text-sm font-medium text-neutral-300 mb-3">
-                    <span>Concurrent Users</span>
+                    <span className="flex items-center">
+                      Concurrent Users
+                      <InfoTooltip content="The maximum number of active users hitting the application server simultaneously at peak traffic spikes." />
+                    </span>
                     <span className="text-purple-400 font-mono bg-purple-500/10 px-2 py-0.5 rounded border border-purple-500/20">{concurrentUsers.toLocaleString()}</span>
                   </div>
                   <input 
@@ -290,12 +308,11 @@ export const CostEstimatorDashboard: React.FC = () => {
               </div>
               
               {/* Refined Tip Banner */}
-              <div className="flex items-start gap-3 p-4 rounded-lg border border-amber-500/30 bg-amber-500/5 text-amber-200/90 text-sm leading-relaxed shadow-sm">
-                <Info className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
-                <p>
-                  <strong className="text-amber-500 font-semibold mr-1">Tip:</strong> 
-                  At {concurrentUsers.toLocaleString()} users, we recommend enabling Read Replicas and CDN caching to reduce load on the primary database.
-                </p>
+              <div className="flex justify-end mt-4">
+                <span className="text-sm font-semibold text-amber-500 flex items-center gap-1">
+                  Scale Tip
+                  <InfoTooltip content={`At ${concurrentUsers.toLocaleString()} users, we recommend enabling Read Replicas and CDN caching to reduce load on the primary database.`} />
+                </span>
               </div>
             </div>
           </div>

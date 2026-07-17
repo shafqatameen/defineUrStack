@@ -85,3 +85,36 @@ Generate a comprehensive guide including best practices, potential pitfalls, and
 
     # Fallback for template or local_fs
     return {"message": f"Deployment scripts generated successfully for {req.deployment.hostingProvider}!"}
+
+# MCP Integration
+from fastapi import Request
+from sse_starlette.sse import EventSourceResponse
+from mcp.server.sse import SseServerTransport
+from mcp_server import app as mcp_app
+import asyncio
+
+sse_transport = None
+
+@app.get("/mcp/sse")
+async def mcp_sse(request: Request):
+    global sse_transport
+    sse_transport = SseServerTransport("/mcp/messages")
+    
+    async def run_server():
+        await mcp_app.run(
+            sse_transport.read_stream,
+            sse_transport.write_stream,
+            mcp_app.create_initialization_options()
+        )
+    
+    asyncio.create_task(run_server())
+    
+    return await sse_transport.handle_sse(request.scope, request.receive, request._send)
+
+@app.post("/mcp/messages")
+async def mcp_messages(request: Request):
+    global sse_transport
+    if sse_transport is None:
+        from fastapi import HTTPException
+        raise HTTPException(status_code=400, detail="SSE connection not established")
+    await sse_transport.handle_post_message(request.scope, request.receive, request._send)

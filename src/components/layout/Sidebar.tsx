@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { prisma } from "@/lib/prisma";
-import { FileText, Clock, Server, Layers, Calculator, History, Cloud } from "lucide-react";
+import { FileText, Clock, Server, Layers, Calculator, History, Cloud, Plug } from "lucide-react";
 
 const navItems = [
   { label: "Web Application", href: "/builder", icon: <Layers className="w-4 h-4 mr-2" /> },
@@ -40,6 +40,16 @@ export const Sidebar = () => {
             </div>
           </Link>
         ))}
+      </nav>
+
+      <nav className="flex flex-col space-y-2 pt-6">
+        <div className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2">Agent Integration</div>
+        <Link href="/mcp-agent" className="group block">
+          <div className="flex items-center border border-transparent rounded-md px-3 py-2 text-sm text-foreground/80 font-medium hover:bg-primary/10 hover:text-primary transition-all duration-200">
+            <Plug className="w-4 h-4 mr-2" />
+            Connect Your Agent
+          </div>
+        </Link>
       </nav>
 
 

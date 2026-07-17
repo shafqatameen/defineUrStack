@@ -90,7 +90,7 @@ Write a comprehensive production blueprint in Markdown format. Ensure you includ
 Make it sound extremely professional, highly actionable, and tailored exactly to these parameters.`
 
       const { text } = await generateText({
-        model: google('gemini-2.5-flash'),
+        model: google('gemini-2.0-flash'),
         prompt: prompt,
       })
       

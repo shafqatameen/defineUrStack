@@ -10,8 +10,9 @@ import Link from "next/link";
 export default function AIAssistantPage() {
   const setStack = useBuilderStore((state) => state.setStack);
 
-  const { messages, input, setInput, handleSubmit, isLoading } = useChat({
+  const { messages, input, handleInputChange, handleSubmit, isLoading } = useChat({
     api: "/api/chat",
+    initialInput: "",
     onToolCall: async ({ toolCall }) => {
       if (toolCall.toolName === 'applyStack') {
         const { frontend, backend, database, orm } = toolCall.args as any;
@@ -118,8 +119,8 @@ export default function AIAssistantPage() {
           <form onSubmit={handleSubmit} className="flex gap-3">
             <input
               type="text"
-              value={input || ''}
-              onChange={(e) => setInput(e.target.value)}
+              value={input}
+              onChange={handleInputChange}
               placeholder="Describe your app idea..."
               className="flex-1 bg-white border border-neutral-200 text-foreground rounded-xl px-4 py-3 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
             />

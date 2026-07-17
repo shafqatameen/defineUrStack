@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useEffect } from "react";
-import { useChat } from "ai/react";
+import { useChat } from "@ai-sdk/react";
 import { useBuilderStore } from "@/modules/builder/store";
 import { Send, Bot, User, CheckCircle2, ArrowRight } from "lucide-react";
 import { Card } from "@/components/ui/card";

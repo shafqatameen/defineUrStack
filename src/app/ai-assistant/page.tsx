@@ -17,14 +17,50 @@ export default function AIAssistantPage() {
 
     onToolCall: async ({ toolCall }) => {
       if (toolCall.toolName === 'applyStack') {
-        const { frontend, backend, database, orm } = toolCall.args as any;
-        // Dispatch to global store
-        await setStack('frontend', frontend.toLowerCase());
-        await setStack('backend', backend.toLowerCase());
-        await setStack('database', database.toLowerCase());
-        await setStack('orm', orm.toLowerCase());
-        
-        return "Stack applied successfully to the visual builder!";
+        try {
+          const args = (toolCall.args || {}) as any;
+          const frontend = args?.frontend || args?.techs?.[0] || 'nextjs';
+          const backend = args?.backend || args?.techs?.[1] || 'express';
+          const database = args?.database || args?.techs?.[2] || 'postgresql';
+          const orm = args?.orm || 'prisma';
+          const auth = args?.auth || 'supabase';
+          const styling = args?.styling || 'tailwind';
+          const stateManagement = args?.stateManagement || 'zustand';
+          const storage = args?.storage || 'supabase-storage';
+          const payments = args?.payments || 'none';
+          const testing = args?.testing || 'vitest';
+          const cicd = args?.cicd || 'github-actions';
+          const analytics = args?.analytics || 'posthog';
+          const hostingProvider = args?.hostingProvider || 'vercel';
+          const deliveryMethod = args?.deliveryMethod || 'serverless';
+          const executionEngine = args?.executionEngine || 'node';
+
+          const setBulkStack = useBuilderStore.getState().setBulkStack;
+
+          // Dispatch all updates to global store in a single batch
+          await setBulkStack({
+            frontend: frontend?.toLowerCase(),
+            backend: backend?.toLowerCase(),
+            database: database?.toLowerCase(),
+            orm: orm?.toLowerCase(),
+            auth: auth?.toLowerCase(),
+            styling: styling?.toLowerCase(),
+            stateManagement: stateManagement?.toLowerCase(),
+            storage: storage?.toLowerCase(),
+            payments: payments?.toLowerCase(),
+            testing: testing?.toLowerCase(),
+            cicd: cicd?.toLowerCase(),
+            analytics: analytics?.toLowerCase(),
+            hostingProvider: hostingProvider?.toLowerCase(),
+            deliveryMethod: deliveryMethod?.toLowerCase(),
+            executionEngine: executionEngine?.toLowerCase()
+          });
+          
+          return "Stack applied successfully to the visual builder!";
+        } catch (e) {
+          console.error("Tool execution failed:", e);
+          return "Failed to apply stack due to parameter error.";
+        }
       }
     }
   });
@@ -71,10 +107,25 @@ export default function AIAssistantPage() {
               )}
               
               <div className={`max-w-[80%] rounded-2xl p-4 shadow-sm ${m.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-neutral-50 border border-neutral-100 text-foreground'}`}>
-                {m.content}
+                {m.content && <div>{m.content}</div>}
+                {!m.content && (!m.toolInvocations || m.toolInvocations.length === 0) && (
+                   <div className="flex items-center gap-2 text-muted-foreground">
+                     <span className="w-4 h-4 border-2 border-primary border-t-transparent rounded-full animate-spin"></span>
+                     Generating response...
+                   </div>
+                )}
                 
                 {m.toolInvocations?.map((toolInvocation) => {
-                  if (toolInvocation.toolName === 'applyStack' && toolInvocation.state === 'result') {
+                  if (toolInvocation.toolName === 'applyStack') {
+                    if (toolInvocation.state !== 'result') {
+                      return (
+                        <div key={toolInvocation.toolCallId} className="mt-4 p-4 rounded-xl bg-neutral-100 border border-neutral-200 flex items-center gap-3">
+                          <span className="w-5 h-5 border-2 border-primary border-t-transparent rounded-full animate-spin"></span>
+                          <span className="text-sm font-medium">Configuring visual builder...</span>
+                        </div>
+                      )
+                    }
+
                     const args = toolInvocation.args as any;
                     return (
                       <div key={toolInvocation.toolCallId} className="mt-4 p-4 rounded-xl bg-primary/10 border border-primary/30 flex flex-col gap-3">
@@ -82,11 +133,22 @@ export default function AIAssistantPage() {
                           <CheckCircle2 className="w-5 h-5" />
                           Stack Configured Successfully!
                         </div>
-                        <div className="grid grid-cols-2 gap-2 text-sm text-neutral-300">
-                          <div><span className="text-neutral-500">Frontend:</span> {args.frontend}</div>
-                          <div><span className="text-neutral-500">Backend:</span> {args.backend}</div>
-                          <div><span className="text-neutral-500">Database:</span> {args.database}</div>
-                          <div><span className="text-neutral-500">ORM:</span> {args.orm}</div>
+                        <div className="grid grid-cols-2 gap-2 text-sm text-neutral-500">
+                          <div><span className="text-neutral-400">Frontend:</span> {args?.frontend || 'Auto'}</div>
+                          <div><span className="text-neutral-400">Backend:</span> {args?.backend || 'Auto'}</div>
+                          <div><span className="text-neutral-400">Database:</span> {args?.database || 'Auto'}</div>
+                          <div><span className="text-neutral-400">ORM:</span> {args?.orm || 'Auto'}</div>
+                          <div><span className="text-neutral-400">Auth:</span> {args?.auth || 'Auto'}</div>
+                          <div><span className="text-neutral-400">Styling:</span> {args?.styling || 'Auto'}</div>
+                          <div><span className="text-neutral-400">State:</span> {args?.stateManagement || 'Auto'}</div>
+                          <div><span className="text-neutral-400">Storage:</span> {args?.storage || 'Auto'}</div>
+                          <div><span className="text-neutral-400">Payments:</span> {args?.payments || 'Auto'}</div>
+                          <div><span className="text-neutral-400">Testing:</span> {args?.testing || 'Auto'}</div>
+                          <div><span className="text-neutral-400">CI/CD:</span> {args?.cicd || 'Auto'}</div>
+                          <div><span className="text-neutral-400">Analytics:</span> {args?.analytics || 'Auto'}</div>
+                          <div><span className="text-neutral-400">Hosting:</span> {args?.hostingProvider || 'Auto'}</div>
+                          <div><span className="text-neutral-400">Delivery:</span> {args?.deliveryMethod || 'Auto'}</div>
+                          <div><span className="text-neutral-400">Engine:</span> {args?.executionEngine || 'Auto'}</div>
                         </div>
                         <Link href="/builder" className="inline-flex items-center justify-center mt-2 bg-primary text-primary-foreground hover:bg-primary/90 px-4 py-2 rounded-md text-sm font-semibold transition-colors w-fit">
                           View in Builder <ArrowRight className="w-4 h-4 ml-2" />

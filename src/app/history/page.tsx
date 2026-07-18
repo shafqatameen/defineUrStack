@@ -7,12 +7,18 @@ import { InfoTooltip } from "@/components/ui/info-tooltip";
 import { StarButton } from "@/components/history/StarButton";
 
 export default async function HistoryPage() {
-  const blueprints = await prisma.blueprint.findMany({
-    orderBy: [
-      { isStarred: 'desc' },
-      { createdAt: 'desc' }
-    ]
-  });
+  let blueprints: any[] = [];
+  try {
+    blueprints = await prisma.blueprint.findMany({
+      orderBy: [
+        { isStarred: 'desc' },
+        { createdAt: 'desc' }
+      ]
+    });
+  } catch (error) {
+    console.warn("Database is unreachable or not configured. Falling back to empty history state.", error);
+    blueprints = [];
+  }
 
   return (
     <div className="container mx-auto py-10 px-4 max-w-6xl">

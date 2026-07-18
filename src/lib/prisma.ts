@@ -13,8 +13,13 @@ const prismaClientSingleton = () => {
 
 declare const globalThis: {
   prismaGlobal: ReturnType<typeof prismaClientSingleton>;
+  mockBlueprintStorage: Record<string, any>;
 } & typeof global;
 
 export const prisma = globalThis.prismaGlobal ?? prismaClientSingleton()
+export const mockBlueprintStorage = globalThis.mockBlueprintStorage ?? {}
 
-if (process.env.NODE_ENV !== 'production') globalThis.prismaGlobal = prisma
+if (process.env.NODE_ENV !== 'production') {
+  globalThis.prismaGlobal = prisma
+  globalThis.mockBlueprintStorage = mockBlueprintStorage
+}

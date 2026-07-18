@@ -54,7 +54,7 @@ export function GenerateButton() {
       <Tabs 
         value={generationMode} 
         onValueChange={(v) => setGenerationMode(v as 'TEMPLATE' | 'AI')}
-        className="w-full max-w-sm"
+        className="w-full"
       >
         <TabsList className="grid w-full grid-cols-2">
           <TabsTrigger value="TEMPLATE" className="flex items-center gap-2">
@@ -70,7 +70,7 @@ export function GenerateButton() {
 
       <Button 
         size="lg" 
-        className="w-full max-w-sm text-lg h-14 bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-500/20"
+        className="w-full text-lg h-14"
         disabled={!isReady || isGenerating}
         onClick={handleGenerate}
       >

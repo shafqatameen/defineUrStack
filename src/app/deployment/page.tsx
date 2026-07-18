@@ -18,22 +18,20 @@ export default function DeploymentPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Left Column: Stack Selection */}
-        <div className="lg:col-span-2 space-y-8">
-          <section>
-            <h2 className="text-2xl font-bold tracking-tight mb-4 flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-100 text-indigo-700 text-sm">1</span>
-              Deployment Architecture
-            </h2>
-            <DeploymentSelector />
-          </section>
-        </div>
+      <div className="space-y-12 md:space-y-16">
+        <section>
+          <h2 className="text-2xl font-bold tracking-tight mb-4 flex items-center gap-2">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-100 text-indigo-700 text-sm">1</span>
+            Deployment Architecture
+          </h2>
+          <DeploymentSelector />
+        </section>
 
-        {/* Right Column: Generate Action & Sticky Summary */}
-        <div className="lg:col-span-1 space-y-8">
-          <GenerateDeploymentButton />
-        </div>
+        <section className="flex justify-center pt-8 border-t border-border/40">
+          <div className="w-full max-w-xl">
+            <GenerateDeploymentButton />
+          </div>
+        </section>
       </div>
     </main>
   )

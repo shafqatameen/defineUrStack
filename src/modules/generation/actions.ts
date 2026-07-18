@@ -108,18 +108,33 @@ Write a comprehensive Markdown file that includes:
     }
   }
 
-  // 4. Save to Database
-  const blueprint = await prisma.blueprint.create({
-    data: {
-      stackSelection: { frontend, backend, database, orm },
-      archParams: { totalUsers, concurrentUsers, dataPerSec },
-      generationMode,
-      generatedOutput
+  // 4. Save to Database (with offline fallback)
+  let blueprintId = '';
+  const payload = {
+    stackSelection: { frontend, backend, database, orm },
+    archParams: { totalUsers, concurrentUsers, dataPerSec },
+    generationMode,
+    generatedOutput
+  };
+
+  try {
+    const blueprint = await prisma.blueprint.create({ data: payload })
+    blueprintId = blueprint.id;
+  } catch (error: any) {
+    console.warn("Database offline. Falling back to local memory storage. Reason: " + error.message)
+    // Dynamic import to avoid circular dependency in some edge cases
+    const { mockBlueprintStorage } = await import('@/lib/prisma')
+    blueprintId = 'local-' + Date.now().toString()
+    mockBlueprintStorage[blueprintId] = {
+      id: blueprintId,
+      ...payload,
+      createdAt: new Date(),
+      isStarred: false
     }
-  })
+  }
 
   revalidatePath('/', 'layout')
 
   // 5. Return the new Blueprint ID to redirect the user
-  return { success: true, blueprintId: blueprint.id }
+  return { success: true, blueprintId }
 }

@@ -18,32 +18,28 @@ export default function BuilderPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 xl:grid-cols-5 gap-6 md:gap-8 lg:gap-12">
-        {/* Left Column: Stack Selection */}
-        <div className="lg:col-span-3 xl:col-span-4 space-y-10 md:space-y-12">
-          <section>
-            <h2 className="text-2xl font-bold tracking-tight mb-4 flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-100 text-indigo-700 text-sm">1</span>
-              Technology Stack
-            </h2>
-            <StackSelector />
-          </section>
+      <div className="space-y-12 md:space-y-16">
+        <section>
+          <h2 className="text-2xl font-bold tracking-tight mb-4 flex items-center gap-2">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-100 text-indigo-700 text-sm">1</span>
+            Technology Stack
+          </h2>
+          <StackSelector />
+        </section>
 
-          <section>
-            <h2 className="text-2xl font-bold tracking-tight mb-4 flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-100 text-indigo-700 text-sm">2</span>
-              Architecture Parameters
-            </h2>
-            <ScalingConfig />
-          </section>
-        </div>
+        <section>
+          <h2 className="text-2xl font-bold tracking-tight mb-4 flex items-center gap-2">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-100 text-indigo-700 text-sm">2</span>
+            Architecture Parameters
+          </h2>
+          <ScalingConfig />
+        </section>
 
-        {/* Right Column: Generate Action & Sticky Summary */}
-        <div className="lg:col-span-1 space-y-8">
-          <div className="sticky top-8">
+        <section className="flex justify-center pt-8 border-t border-border/40">
+          <div className="w-full max-w-xl">
             <GenerateButton />
           </div>
-        </div>
+        </section>
       </div>
     </main>
   )

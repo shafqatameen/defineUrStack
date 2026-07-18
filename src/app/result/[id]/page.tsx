@@ -8,9 +8,20 @@ import { ArrowLeft } from "lucide-react"
 export default async function ResultPage({ params }: { params: Promise<{ id: string }> }) {
   const resolvedParams = await params
   
-  const blueprint = await prisma.blueprint.findUnique({
-    where: { id: resolvedParams.id }
-  })
+  let blueprint = null;
+  const { mockBlueprintStorage } = await import('@/lib/prisma')
+
+  if (resolvedParams.id.startsWith('local-')) {
+    blueprint = mockBlueprintStorage[resolvedParams.id];
+  } else {
+    try {
+      blueprint = await prisma.blueprint.findUnique({
+        where: { id: resolvedParams.id }
+      })
+    } catch (e) {
+      console.warn("Database offline while fetching blueprint.");
+    }
+  }
 
   if (!blueprint) {
     notFound()

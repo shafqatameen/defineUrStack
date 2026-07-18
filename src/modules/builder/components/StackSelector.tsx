@@ -20,7 +20,7 @@ export function StackSelector() {
     <div className="space-y-8">
       <TierSelector mode="web" />
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 lg:gap-8">
-      <Card className="bg-white/60 dark:bg-black/60 backdrop-blur-2xl border border-white/30 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(255,255,255,0.02)] hover:-translate-y-1 hover:shadow-[0_8px_30px_rgb(242,101,34,0.15)] transition-all duration-300 ease-out">
+      <Card className="hover:shadow-md transition-shadow">
         <CardHeader>
           <CardTitle className="text-xl font-extrabold tracking-tight">Frontend<span className="text-red-500 ml-1">*</span></CardTitle>
           <CardDescription>Select your client-side framework</CardDescription>
@@ -55,7 +55,7 @@ export function StackSelector() {
         </CardContent>
       </Card>
 
-      <Card className="bg-white/60 dark:bg-black/60 backdrop-blur-2xl border border-white/30 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(255,255,255,0.02)] hover:-translate-y-1 hover:shadow-[0_8px_30px_rgb(242,101,34,0.15)] transition-all duration-300 ease-out">
+      <Card className="hover:shadow-md transition-shadow">
         <CardHeader>
           <CardTitle className="text-xl font-extrabold tracking-tight">Backend<span className="text-red-500 ml-1">*</span></CardTitle>
           <CardDescription>Select your server-side framework</CardDescription>
@@ -90,7 +90,7 @@ export function StackSelector() {
         </CardContent>
       </Card>
 
-      <Card className="bg-white/60 dark:bg-black/60 backdrop-blur-2xl border border-white/30 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(255,255,255,0.02)] hover:-translate-y-1 hover:shadow-[0_8px_30px_rgb(242,101,34,0.15)] transition-all duration-300 ease-out">
+      <Card className="hover:shadow-md transition-shadow">
         <CardHeader>
           <CardTitle className="text-xl font-extrabold tracking-tight">Database<span className="text-red-500 ml-1">*</span></CardTitle>
           <CardDescription>Select your primary datastore</CardDescription>
@@ -125,7 +125,7 @@ export function StackSelector() {
         </CardContent>
       </Card>
 
-      <Card className="bg-white/60 dark:bg-black/60 backdrop-blur-2xl border border-white/30 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(255,255,255,0.02)] hover:-translate-y-1 hover:shadow-[0_8px_30px_rgb(242,101,34,0.15)] transition-all duration-300 ease-out">
+      <Card className="hover:shadow-md transition-shadow">
         <CardHeader>
           <CardTitle className="text-xl font-extrabold tracking-tight">ORM / Connector<span className="text-red-500 ml-1">*</span></CardTitle>
           <CardDescription>How will you interact with the DB?</CardDescription>
@@ -160,7 +160,7 @@ export function StackSelector() {
         </CardContent>
       </Card>
 
-      <Card className="bg-white/60 dark:bg-black/60 backdrop-blur-2xl border border-white/30 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(255,255,255,0.02)] hover:-translate-y-1 hover:shadow-[0_8px_30px_rgb(242,101,34,0.15)] transition-all duration-300 ease-out">
+      <Card className="hover:shadow-md transition-shadow">
         <CardHeader>
           <CardTitle className="text-xl font-extrabold tracking-tight">Authentication</CardTitle>
           <CardDescription>Select your identity provider</CardDescription>
@@ -196,7 +196,7 @@ export function StackSelector() {
       </Card>
 
       {/* Integrations & Extras */}
-      <Card className="bg-white/60 dark:bg-black/60 backdrop-blur-2xl border border-white/30 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(255,255,255,0.02)] hover:-translate-y-1 hover:shadow-[0_8px_30px_rgb(242,101,34,0.15)] transition-all duration-300 ease-out">
+      <Card className="hover:shadow-md transition-shadow">
         <CardHeader>
           <CardTitle className="text-xl font-extrabold tracking-tight">Styling & UI</CardTitle>
           <CardDescription>Select your design system</CardDescription>
@@ -231,7 +231,7 @@ export function StackSelector() {
         </CardContent>
       </Card>
 
-      <Card className="bg-white/60 dark:bg-black/60 backdrop-blur-2xl border border-white/30 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(255,255,255,0.02)] hover:-translate-y-1 hover:shadow-[0_8px_30px_rgb(242,101,34,0.15)] transition-all duration-300 ease-out">
+      <Card className="hover:shadow-md transition-shadow">
         <CardHeader>
           <CardTitle className="text-xl font-extrabold tracking-tight">State Management</CardTitle>
           <CardDescription>How will you manage global state?</CardDescription>
@@ -266,7 +266,7 @@ export function StackSelector() {
         </CardContent>
       </Card>
 
-      <Card className="bg-white/60 dark:bg-black/60 backdrop-blur-2xl border border-white/30 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(255,255,255,0.02)] hover:-translate-y-1 hover:shadow-[0_8px_30px_rgb(242,101,34,0.15)] transition-all duration-300 ease-out">
+      <Card className="hover:shadow-md transition-shadow">
         <CardHeader>
           <CardTitle className="text-xl font-extrabold tracking-tight">File Storage</CardTitle>
           <CardDescription>Where will you store media?</CardDescription>
@@ -301,7 +301,7 @@ export function StackSelector() {
         </CardContent>
       </Card>
 
-      <Card className="bg-white/60 dark:bg-black/60 backdrop-blur-2xl border border-white/30 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(255,255,255,0.02)] hover:-translate-y-1 hover:shadow-[0_8px_30px_rgb(242,101,34,0.15)] transition-all duration-300 ease-out">
+      <Card className="hover:shadow-md transition-shadow">
         <CardHeader>
           <CardTitle className="text-xl font-extrabold tracking-tight">Payments</CardTitle>
           <CardDescription>Select your payment gateway</CardDescription>
@@ -336,7 +336,7 @@ export function StackSelector() {
         </CardContent>
       </Card>
 
-      <Card className="bg-white/60 dark:bg-black/60 backdrop-blur-2xl border border-white/30 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(255,255,255,0.02)] hover:-translate-y-1 hover:shadow-[0_8px_30px_rgb(242,101,34,0.15)] transition-all duration-300 ease-out">
+      <Card className="hover:shadow-md transition-shadow">
         <CardHeader>
           <CardTitle className="text-xl font-extrabold tracking-tight">Testing Framework</CardTitle>
           <CardDescription>How will you test your code?</CardDescription>
@@ -371,7 +371,7 @@ export function StackSelector() {
         </CardContent>
       </Card>
 
-      <Card className="bg-white/60 dark:bg-black/60 backdrop-blur-2xl border border-white/30 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(255,255,255,0.02)] hover:-translate-y-1 hover:shadow-[0_8px_30px_rgb(242,101,34,0.15)] transition-all duration-300 ease-out">
+      <Card className="hover:shadow-md transition-shadow">
         <CardHeader>
           <CardTitle className="text-xl font-extrabold tracking-tight">CI/CD</CardTitle>
           <CardDescription>Automate your deployments</CardDescription>
@@ -406,7 +406,7 @@ export function StackSelector() {
         </CardContent>
       </Card>
 
-      <Card className="bg-white/60 dark:bg-black/60 backdrop-blur-2xl border border-white/30 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(255,255,255,0.02)] hover:-translate-y-1 hover:shadow-[0_8px_30px_rgb(242,101,34,0.15)] transition-all duration-300 ease-out">
+      <Card className="hover:shadow-md transition-shadow">
         <CardHeader>
           <CardTitle className="text-xl font-extrabold tracking-tight">Analytics & Monitoring</CardTitle>
           <CardDescription>Track events and errors</CardDescription>

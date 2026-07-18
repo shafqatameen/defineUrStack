@@ -34,6 +34,7 @@ export interface BuilderState {
   // Actions
   setTier: (tier: 'Hobbyist' | 'Production', mode: 'web' | 'app') => void
   setStack: (category: 'frontend' | 'backend' | 'database' | 'orm' | 'auth' | 'styling' | 'stateManagement' | 'storage' | 'payments' | 'testing' | 'cicd' | 'analytics' | 'hostingProvider' | 'deliveryMethod' | 'executionEngine', value: string, mode?: 'web' | 'app') => Promise<void>
+  setBulkStack: (updates: Partial<BuilderState>, mode?: 'web' | 'app') => Promise<void>
   setArchParam: (param: 'totalUsers' | 'concurrentUsers' | 'dataVolume' | 'dataUnit', value: any) => void
   setGenerationMode: (mode: 'TEMPLATE' | 'AI') => void
   checkCompatibility: (mode: 'web' | 'app') => Promise<void>
@@ -109,9 +110,12 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
   checkCompatibility: async (mode) => {
     const state = get()
     try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 1500);
       const response = await fetch('http://127.0.0.1:8000/api/compatibility', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
         body: JSON.stringify({
           frontend: state.frontend,
           backend: state.backend,
@@ -129,6 +133,7 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
           mode: mode
         })
       })
+      clearTimeout(timeoutId);
       if (response.ok) {
         const data = await response.json()
         set({ compatibleOptions: data.compatible_options })
@@ -153,6 +158,10 @@ export const useBuilderStore = create<BuilderState>((set, get) => ({
   },
   setStack: async (category, value, mode = 'web') => {
     set((state) => ({ ...state, [category]: value }))
+    await get().checkCompatibility(mode)
+  },
+  setBulkStack: async (updates, mode = 'web') => {
+    set((state) => ({ ...state, ...updates }))
     await get().checkCompatibility(mode)
   },
   setArchParam: (param, value) => set((state) => ({ ...state, [param]: value })),

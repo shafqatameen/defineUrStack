@@ -9,9 +9,8 @@ import Link from "next/link";
 
 export default function AIAssistantPage() {
   const setStack = useBuilderStore((state) => state.setStack);
-  const [localInput, setLocalInput] = React.useState("");
 
-  const { messages, append, isLoading } = useChat({
+  const { messages, input, handleInputChange, handleSubmit, isLoading } = useChat({
     api: "/api/chat",
 
     onToolCall: async ({ toolCall }) => {
@@ -117,25 +116,17 @@ export default function AIAssistantPage() {
 
         {/* Input Area */}
         <div className="p-4 border-t border-border bg-neutral-50/50">
-          <form 
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (!localInput.trim() || isLoading) return;
-              append({ role: 'user', content: localInput });
-              setLocalInput("");
-            }} 
-            className="flex gap-3"
-          >
+          <form onSubmit={handleSubmit} className="flex gap-3">
             <input
               type="text"
-              value={localInput}
-              onChange={(e) => setLocalInput(e.target.value)}
+              value={input || ''}
+              onChange={handleInputChange}
               placeholder="Describe your app idea..."
               className="flex-1 bg-white border border-neutral-200 text-foreground rounded-xl px-4 py-3 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
             />
             <button
               type="submit"
-              disabled={isLoading || !localInput.trim()}
+              disabled={isLoading || !(input || '').trim()}
               className="bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed rounded-xl px-4 py-3 transition-colors flex items-center justify-center"
             >
               <Send className="w-5 h-5" />

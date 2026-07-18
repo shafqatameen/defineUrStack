@@ -32,7 +32,7 @@ export default function RootLayout({
     >
       <body className="min-h-full">
         <TooltipProvider>
-          <div className="flex h-screen overflow-hidden">
+          <div className="flex flex-col md:flex-row h-screen overflow-hidden bg-background">
             <Sidebar />
             <main className="flex-1 overflow-y-auto bg-background/50 relative z-10">
               {children}

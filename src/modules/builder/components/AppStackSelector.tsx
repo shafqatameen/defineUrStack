@@ -19,7 +19,7 @@ export function AppStackSelector() {
   return (
     <div className="space-y-8">
       <TierSelector mode="app" />
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 lg:gap-8">
       <Card className="bg-white/60 dark:bg-black/60 backdrop-blur-2xl border border-white/30 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(255,255,255,0.02)] hover:-translate-y-1 hover:shadow-[0_8px_30px_rgb(242,101,34,0.15)] transition-all duration-300 ease-out">
         <CardHeader>
           <CardTitle className="text-xl font-extrabold tracking-tight">App Framework<span className="text-red-500 ml-1">*</span></CardTitle>

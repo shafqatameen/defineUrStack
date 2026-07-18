@@ -8,9 +8,9 @@ export const metadata = {
 export default function CostEstimatorPage() {
   return (
     <div className="min-h-screen bg-[#0b0b0c] text-white">
-      <main className="container mx-auto max-w-[1400px] py-12 px-4 space-y-12">
-        <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <h1 className="text-4xl font-extrabold tracking-tight lg:text-5xl text-white">
+      <main className="container mx-auto max-w-7xl 2xl:max-w-[1600px] py-8 md:py-12 px-4 md:px-6 lg:px-8 space-y-8 md:space-y-12">
+        <div className="text-center space-y-4">
+          <h1 className="text-3xl md:text-4xl font-extrabold tracking-tight lg:text-5xl text-white">
             Cost & Cloud Estimator
           </h1>
           <p className="text-xl text-neutral-400">

@@ -10,7 +10,9 @@ import Link from "next/link";
 export default function AIAssistantPage() {
   const setStack = useBuilderStore((state) => state.setStack);
 
-  const chatState = useChat({
+  const [localInput, setLocalInput] = React.useState("");
+
+  const { messages, sendMessage, status } = useChat({
     api: "/api/chat",
 
     onToolCall: async ({ toolCall }) => {
@@ -27,8 +29,7 @@ export default function AIAssistantPage() {
     }
   });
 
-  console.log("USE CHAT EXPORTS:", Object.keys(chatState));
-  const { messages, input, handleInputChange, handleSubmit, isLoading } = chatState;
+  const isLoading = status === 'submitted' || status === 'streaming';
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -119,23 +120,25 @@ export default function AIAssistantPage() {
 
         {/* Input Area */}
         <div className="p-4 border-t border-border bg-neutral-50/50">
-          <form onSubmit={handleSubmit} className="flex gap-3">
+          <form 
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!localInput.trim() || isLoading) return;
+              sendMessage({ role: 'user', content: localInput });
+              setLocalInput("");
+            }} 
+            className="flex gap-3"
+          >
             <input
               type="text"
-              value={input || ''}
-              onChange={(e) => {
-                if (handleInputChange) {
-                  handleInputChange(e);
-                } else {
-                  console.error("handleInputChange is undefined!");
-                }
-              }}
+              value={localInput}
+              onChange={(e) => setLocalInput(e.target.value)}
               placeholder="Describe your app idea..."
               className="flex-1 bg-white border border-neutral-200 text-foreground rounded-xl px-4 py-3 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
             />
             <button
               type="submit"
-              disabled={isLoading || !(input || '').trim()}
+              disabled={isLoading || !localInput.trim()}
               className="bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed rounded-xl px-4 py-3 transition-colors flex items-center justify-center"
             >
               <Send className="w-5 h-5" />

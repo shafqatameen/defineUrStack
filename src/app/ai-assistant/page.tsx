@@ -10,7 +10,7 @@ import Link from "next/link";
 export default function AIAssistantPage() {
   const setStack = useBuilderStore((state) => state.setStack);
 
-  const { messages, input, handleInputChange, handleSubmit, isLoading } = useChat({
+  const chatState = useChat({
     api: "/api/chat",
 
     onToolCall: async ({ toolCall }) => {
@@ -26,6 +26,9 @@ export default function AIAssistantPage() {
       }
     }
   });
+
+  console.log("USE CHAT EXPORTS:", Object.keys(chatState));
+  const { messages, input, handleInputChange, handleSubmit, isLoading } = chatState;
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -120,7 +123,13 @@ export default function AIAssistantPage() {
             <input
               type="text"
               value={input || ''}
-              onChange={handleInputChange}
+              onChange={(e) => {
+                if (handleInputChange) {
+                  handleInputChange(e);
+                } else {
+                  console.error("handleInputChange is undefined!");
+                }
+              }}
               placeholder="Describe your app idea..."
               className="flex-1 bg-white border border-neutral-200 text-foreground rounded-xl px-4 py-3 shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all"
             />

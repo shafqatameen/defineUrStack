@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import { Sidebar } from "@/components/layout/Sidebar";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 
@@ -32,8 +31,7 @@ export default function RootLayout({
     >
       <body className="min-h-full">
         <TooltipProvider>
-          <div className="flex flex-col md:flex-row h-screen overflow-hidden bg-background">
-            <Sidebar />
+          <div className="flex flex-col h-screen overflow-hidden bg-background">
             <main className="flex-1 overflow-y-auto bg-background/50 relative z-10">
               {children}
             </main>

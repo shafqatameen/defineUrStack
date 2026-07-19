@@ -26,11 +26,11 @@ export const TierSelector: React.FC<TierSelectorProps> = ({ mode }) => {
         className="w-full max-w-[400px]"
       >
         <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="Hobbyist">
-            Hobbyist / Free-Tier
+          <TabsTrigger value="Hobbyist" className="text-xs">
+            Hobbyist
           </TabsTrigger>
-          <TabsTrigger value="Production">
-            Production / Dedicated
+          <TabsTrigger value="Production" className="text-xs">
+            Production
           </TabsTrigger>
         </TabsList>
       </Tabs>

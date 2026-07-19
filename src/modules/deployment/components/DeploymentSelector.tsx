@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
-export function DeploymentSelector() {
+export function DeploymentSelector({ compact = false }: { compact?: boolean }) {
   const { 
     hostingProvider, deliveryMethod, executionEngine,
     setStack 
@@ -17,9 +17,13 @@ export function DeploymentSelector() {
   const showCustomInput = derivedIsCustom || hostingProvider === 'other';
   const selectValue = showCustomInput ? 'other' : (hostingProvider || "");
 
+  const cardClass = compact
+    ? "border rounded-lg p-3 bg-card/30"
+    : "bg-white/60 dark:bg-black/60 backdrop-blur-2xl border border-white/30 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(255,255,255,0.02)] hover:-translate-y-1 hover:shadow-[0_8px_30px_rgb(242,101,34,0.15)] transition-all duration-300 ease-out"
+
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <Card className="bg-white/60 dark:bg-black/60 backdrop-blur-2xl border border-white/30 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(255,255,255,0.02)] hover:-translate-y-1 hover:shadow-[0_8px_30px_rgb(242,101,34,0.15)] transition-all duration-300 ease-out">
+    <div className={compact ? "space-y-3" : "grid grid-cols-1 md:grid-cols-2 gap-6"}>
+      <Card className={cardClass}>
         <CardHeader>
           <CardTitle className="text-xl font-extrabold tracking-tight">Hosting Provider<span className="text-red-500 ml-1">*</span></CardTitle>
           <CardDescription>Where will your application live?</CardDescription>
@@ -58,7 +62,7 @@ export function DeploymentSelector() {
         </CardContent>
       </Card>
 
-      <Card className="bg-white/60 dark:bg-black/60 backdrop-blur-2xl border border-white/30 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(255,255,255,0.02)] hover:-translate-y-1 hover:shadow-[0_8px_30px_rgb(242,101,34,0.15)] transition-all duration-300 ease-out">
+      <Card className={cardClass}>
         <CardHeader>
           <CardTitle className="text-xl font-extrabold tracking-tight">Delivery Method (CI/CD)<span className="text-red-500 ml-1">*</span></CardTitle>
           <CardDescription>How will you push code to the server?</CardDescription>
@@ -82,7 +86,7 @@ export function DeploymentSelector() {
         </CardContent>
       </Card>
 
-      <Card className="bg-white/60 dark:bg-black/60 backdrop-blur-2xl border border-white/30 dark:border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(255,255,255,0.02)] hover:-translate-y-1 hover:shadow-[0_8px_30px_rgb(242,101,34,0.15)] transition-all duration-300 ease-out md:col-span-2 lg:col-span-1">
+      <Card className={compact ? cardClass : `${cardClass} md:col-span-2 lg:col-span-1`}>
         <CardHeader>
           <CardTitle className="text-xl font-extrabold tracking-tight">Execution Engine<span className="text-red-500 ml-1">*</span></CardTitle>
           <CardDescription>How will the app run on the server?</CardDescription>

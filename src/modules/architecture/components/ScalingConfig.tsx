@@ -9,12 +9,11 @@ import { Badge } from "@/components/ui/badge"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { InfoTooltip } from "@/components/ui/info-tooltip"
 
-export function ScalingConfig() {
+export function ScalingConfig({ compact = false }: { compact?: boolean }) {
   const { totalUsers, concurrentUsers, dataVolume, dataUnit, setArchParam } = useBuilderStore()
 
-  return (
-    <div className="grid grid-cols-1 gap-6">
-      <Card>
+  const content = (
+    <>
         <CardHeader>
           <CardTitle className="flex items-center">
             Architecture & Scaling
@@ -98,6 +97,17 @@ export function ScalingConfig() {
           </div>
 
         </CardContent>
+    </>
+  )
+
+  if (compact) {
+    return <div className="space-y-6">{content}</div>
+  }
+
+  return (
+    <div className="grid grid-cols-1 gap-6">
+      <Card>
+        {content}
       </Card>
     </div>
   )

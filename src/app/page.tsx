@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Terminal, Server, Code2, Rocket, Settings, Cloud, Database } from "lucide-react";
+import { ArrowRight, Terminal, Server, Code2, Rocket, Settings, Cloud, Database, CheckCircle2 } from "lucide-react";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState("Dockerfile");
@@ -16,108 +16,104 @@ export default function Home() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-start p-6 bg-transparent pb-24">
+    <main className="flex min-h-screen flex-col items-center justify-start p-6 bg-background pb-24 font-sans selection:bg-[#ff6600]/30">
       
-      {/* Hero Section */}
-      <div className="max-w-5xl w-full text-center space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-1000 relative z-10 pt-20">
-        
-        {/* Decorative Badge */}
-        <div className="inline-flex items-center rounded-full border border-[#F26522]/30 bg-[#F26522]/10 px-4 py-1.5 text-sm font-semibold text-[#F26522] mb-2 backdrop-blur-md">
-          🚀 The Zero-Configuration Production Blueprint Engine
-        </div>
+      {/* Background Accent */}
+      <div className="absolute top-0 inset-x-0 h-[500px] bg-gradient-to-b from-[#ff6600]/5 to-transparent pointer-events-none -z-10" />
 
+      {/* Navigation Bar (Minimalist) */}
+      <nav className="w-full max-w-6xl mx-auto flex items-center justify-between py-6 animate-in fade-in slide-in-from-top-4 duration-700">
+        <div className="flex items-center gap-2 font-black text-xl tracking-tight">
+          <div className="w-6 h-6 bg-[#ff6600] flex items-center justify-center text-white text-xs font-bold rounded-sm">Y</div>
+          <span>DefineUrStack</span>
+        </div>
+        <div className="flex items-center gap-6 text-sm font-medium">
+          <Link href="/history" className="text-muted-foreground hover:text-foreground transition-colors">History</Link>
+          <Link href="/docs" className="text-muted-foreground hover:text-foreground transition-colors">Docs</Link>
+          <Link href="/builder">
+            <Button variant="outline" className="border-[#ff6600] text-[#ff6600] hover:bg-[#ff6600] hover:text-white transition-all rounded-sm h-9 px-4 font-bold">
+              Launch App
+            </Button>
+          </Link>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <div className="max-w-4xl w-full text-center space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-1000 relative z-10 pt-24 pb-12">
+        
         {/* Hero Title */}
-        <h1 className="text-5xl md:text-7xl font-black tracking-tight text-foreground leading-[1.1]">
-          Define Your Stack.<br />
-          Expose Your Pipeline.<br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F26522] to-[#ff985c]">
-            Live in Minutes.
-          </span>
+        <h1 className="text-5xl md:text-7xl font-black tracking-tight text-foreground leading-[1.05]">
+          Build your stack.<br />
+          Deploy in <span className="text-[#ff6600]">minutes.</span>
         </h1>
         
         {/* Subtitle */}
-        <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed font-medium">
-          Select your frontend, backend, database, and deployment configurations. Instantly generate optimized, production-grade Docker environments, Nginx configurations, CI/CD workflows, and headless MCP agent tools.
+        <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+          The zero-configuration production blueprint engine. Select your technologies and instantly generate Docker environments, Nginx configs, and CI/CD pipelines.
         </p>
 
         {/* Call to Action */}
-        <div className="pt-6 flex flex-col sm:flex-row justify-center gap-4">
+        <div className="pt-8 flex justify-center">
           <Link href="/builder">
-            <Button size="lg" className="w-full sm:w-auto h-14 px-8 text-lg font-bold rounded-xl bg-[#F26522] hover:bg-[#ff7a33] text-white shadow-[0_4px_14px_0_rgb(242,101,34,0.39)] hover:shadow-[0_6px_20px_rgba(242,101,34,0.23)] transition-all hover:-translate-y-1 border border-[#F26522]/50">
+            <Button size="lg" className="h-14 px-8 text-lg font-bold rounded-sm bg-[#ff6600] hover:bg-[#e55c00] text-white shadow-lg shadow-[#ff6600]/20 transition-all hover:-translate-y-0.5 active:translate-y-0">
               Start Generating
               <ArrowRight className="ml-2 w-5 h-5" />
-            </Button>
-          </Link>
-          <Link href="/history">
-            <Button size="lg" variant="outline" className="w-full sm:w-auto h-14 px-8 text-lg font-bold rounded-xl bg-card/50 backdrop-blur-xl border-border hover:bg-card hover:-translate-y-1 transition-all shadow-sm">
-              View History
             </Button>
           </Link>
         </div>
       </div>
 
       {/* Interactive Blueprint Preview Section */}
-      <div className="max-w-6xl w-full mt-24 animate-in fade-in slide-in-from-bottom-12 duration-1000 delay-200">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="max-w-5xl w-full mt-16 animate-in fade-in slide-in-from-bottom-12 duration-1000 delay-200">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
           {/* Left Side: Input Snippet */}
-          <div className="lg:col-span-5 flex flex-col justify-center space-y-6">
-            <div className="bg-card/40 border border-border/50 rounded-2xl p-6 backdrop-blur-xl shadow-lg relative overflow-hidden group">
-              <div className="absolute top-0 left-0 w-1 bg-gradient-to-b from-[#F26522] to-transparent h-full"></div>
-              <h3 className="text-lg font-bold text-foreground mb-6 flex items-center">
-                <Settings className="w-5 h-5 mr-2 text-[#F26522]" />
-                Stack Configuration
-              </h3>
-              
-              <div className="space-y-4">
-                <div className="flex items-center justify-between p-3 rounded-xl bg-background/50 border border-border/50">
+          <div className="lg:col-span-5 flex flex-col justify-center space-y-4">
+            <h3 className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-2">Visual Configuration</h3>
+            
+            <div className="space-y-3">
+              {[
+                { icon: Code2, label: "Frontend", value: "Next.js App Router" },
+                { icon: Terminal, label: "Backend", value: "FastAPI" },
+                { icon: Database, label: "Database", value: "PostgreSQL" },
+                { icon: Server, label: "Infrastructure", value: "Docker + Actions" }
+              ].map((item, i) => (
+                <div key={i} className="flex items-center justify-between p-4 rounded-md bg-card border border-border hover:border-[#ff6600]/50 transition-colors shadow-sm group cursor-default">
                   <div className="flex items-center gap-3">
-                    <Code2 className="w-5 h-5 text-muted-foreground" />
-                    <span className="font-medium text-sm">Frontend</span>
+                    <item.icon className="w-5 h-5 text-muted-foreground group-hover:text-[#ff6600] transition-colors" />
+                    <span className="font-medium text-sm text-muted-foreground">{item.label}</span>
                   </div>
-                  <span className="text-sm font-bold text-foreground">Next.js App Router</span>
+                  <span className="text-sm font-bold text-foreground">{item.value}</span>
                 </div>
-                
-                <div className="flex items-center justify-between p-3 rounded-xl bg-background/50 border border-border/50">
-                  <div className="flex items-center gap-3">
-                    <Terminal className="w-5 h-5 text-muted-foreground" />
-                    <span className="font-medium text-sm">Backend</span>
-                  </div>
-                  <span className="text-sm font-bold text-foreground">FastAPI</span>
-                </div>
-
-                <div className="flex items-center justify-between p-3 rounded-xl bg-background/50 border border-border/50">
-                  <div className="flex items-center gap-3">
-                    <Database className="w-5 h-5 text-muted-foreground" />
-                    <span className="font-medium text-sm">Database</span>
-                  </div>
-                  <span className="text-sm font-bold text-foreground">PostgreSQL</span>
-                </div>
-
-                <div className="flex items-center justify-between p-3 rounded-xl bg-background/50 border border-border/50">
-                  <div className="flex items-center gap-3">
-                    <Server className="w-5 h-5 text-muted-foreground" />
-                    <span className="font-medium text-sm">Infrastructure</span>
-                  </div>
-                  <span className="text-sm font-bold text-foreground">Docker + Actions</span>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
 
-          {/* Right Side: Code Output */}
+          {/* Right Side: Code Output (Mac Terminal Style) */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl overflow-hidden bg-[#0D1117] border border-border/50 shadow-2xl flex flex-col h-[400px]">
+            <div className="rounded-xl overflow-hidden bg-[#0D1117] border border-border/50 shadow-2xl flex flex-col h-[420px] relative group">
+              {/* Terminal Header */}
+              <div className="flex items-center justify-between px-4 py-3 bg-[#161B22] border-b border-white/10">
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 rounded-full bg-[#ff5f56]" />
+                  <div className="w-3 h-3 rounded-full bg-[#ffbd2e]" />
+                  <div className="w-3 h-3 rounded-full bg-[#27c93f]" />
+                </div>
+                <div className="text-xs font-mono text-muted-foreground absolute left-1/2 -translate-x-1/2">
+                  builder ~ generate
+                </div>
+              </div>
+
               {/* Tab Header */}
-              <div className="flex overflow-x-auto bg-[#161B22] border-b border-white/10 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+              <div className="flex overflow-x-auto bg-[#0D1117] border-b border-white/10 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
                 {Object.keys(codeSnippets).map((tab) => (
                   <button
                     key={tab}
                     onClick={() => setActiveTab(tab)}
-                    className={`px-4 py-3 text-sm font-mono whitespace-nowrap transition-colors outline-none focus:outline-none ${
+                    className={`px-4 py-2.5 text-xs font-mono whitespace-nowrap transition-colors outline-none focus:outline-none border-b-2 ${
                       activeTab === tab
-                        ? "text-white border-b-2 border-[#F26522] bg-white/5"
-                        : "text-muted-foreground hover:text-white/80 hover:bg-white/5"
+                        ? "text-white border-[#ff6600] bg-white/5"
+                        : "text-muted-foreground border-transparent hover:text-white/80 hover:bg-white/5"
                     }`}
                   >
                     {tab}
@@ -135,43 +131,26 @@ export default function Home() {
         </div>
       </div>
 
-      {/* How It Works Section */}
-      <div className="max-w-6xl w-full mt-32">
-        <h2 className="text-3xl font-black text-center mb-16 tracking-tight">How It Works</h2>
+      {/* Features Grid */}
+      <div className="max-w-5xl w-full mt-32">
+        <h2 className="text-3xl font-black text-center mb-12 tracking-tight">Everything you need to ship.</h2>
         
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Step 1 */}
-          <div className="flex flex-col items-center text-center p-6 bg-card/20 rounded-3xl border border-border/30 hover:border-[#F26522]/30 transition-colors">
-            <div className="w-16 h-16 rounded-2xl bg-[#F26522]/10 flex items-center justify-center mb-6 text-[#F26522]">
-              <Code2 className="w-8 h-8" />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[
+            { icon: Cloud, title: "Production Ready", desc: "Dockerfiles and compose configs optimized for zero-downtime deployments." },
+            { icon: Rocket, title: "CI/CD Included", desc: "GitHub Actions workflows generated automatically for your specific stack." },
+            { icon: Settings, title: "MCP Integration", desc: "Export your entire architecture as an MCP Server for Cursor and Claude." },
+          ].map((feature, i) => (
+            <div key={i} className="flex flex-col items-start p-8 bg-card border border-border rounded-lg hover:border-[#ff6600]/30 hover:shadow-[0_8px_30px_rgb(255,102,0,0.05)] transition-all group">
+              <div className="w-12 h-12 rounded-md bg-[#ff6600]/10 flex items-center justify-center mb-6 text-[#ff6600] group-hover:scale-110 transition-transform">
+                <feature.icon className="w-6 h-6" />
+              </div>
+              <h3 className="text-lg font-bold mb-2">{feature.title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                {feature.desc}
+              </p>
             </div>
-            <h3 className="text-xl font-bold mb-3">1. Select Your Stack</h3>
-            <p className="text-muted-foreground leading-relaxed">
-              Choose your specific frontend, backend logic, and database layer. We support the modern standards you love.
-            </p>
-          </div>
-
-          {/* Step 2 */}
-          <div className="flex flex-col items-center text-center p-6 bg-card/20 rounded-3xl border border-border/30 hover:border-[#F26522]/30 transition-colors">
-            <div className="w-16 h-16 rounded-2xl bg-[#F26522]/10 flex items-center justify-center mb-6 text-[#F26522]">
-              <Cloud className="w-8 h-8" />
-            </div>
-            <h3 className="text-xl font-bold mb-3">2. Configure Infrastructure</h3>
-            <p className="text-muted-foreground leading-relaxed">
-              Set your active traffic metrics (e.g., 300 concurrent users) and choose your target host cloud.
-            </p>
-          </div>
-
-          {/* Step 3 */}
-          <div className="flex flex-col items-center text-center p-6 bg-card/20 rounded-3xl border border-border/30 hover:border-[#F26522]/30 transition-colors">
-            <div className="w-16 h-16 rounded-2xl bg-[#F26522]/10 flex items-center justify-center mb-6 text-[#F26522]">
-              <Rocket className="w-8 h-8" />
-            </div>
-            <h3 className="text-xl font-bold mb-3">3. Eject to Production</h3>
-            <p className="text-muted-foreground leading-relaxed">
-              Stream the AI guide, download a clean Jinja2 template ZIP, or instantly map it as a headless MCP server tool in Cursor.
-            </p>
-          </div>
+          ))}
         </div>
       </div>
 

@@ -12,6 +12,7 @@ export interface BuilderProject {
   archParams: Record<string, number>;
   archSummary: ArchSummary | null;
   healthScore: number;
+  integrations: Record<string, string>;
   blueprint?: string;
 }
 
@@ -72,6 +73,7 @@ export function useBuilderPersistence() {
           archParams: data.archParams || {},
           archSummary: data.archSummary || null,
           healthScore: data.healthScore || 0,
+          integrations: data.integrations || {},
           blueprint: data.blueprint,
         };
         updated = [newProject, ...prev];
@@ -101,6 +103,7 @@ export function useBuilderPersistence() {
       archParams: {},
       archSummary: null,
       healthScore: 0,
+      integrations: {},
     };
     
     setProjects(prev => {

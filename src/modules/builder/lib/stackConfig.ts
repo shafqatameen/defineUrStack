@@ -6,6 +6,7 @@ export interface StackOption {
   id: string;
   label: string;
   tags: Tag[];
+  npmPackages?: string[];
 }
 
 export interface ConfigItem {
@@ -19,16 +20,16 @@ export interface ConfigItem {
 }
 
 export const webFrontendOptions: StackOption[] = [
-  { id: 'nextjs', label: 'Next.js', tags: ['js', 'react', 'node'] },
-  { id: 'nuxt', label: 'Nuxt', tags: ['js', 'vue', 'node'] },
-  { id: 'sveltekit', label: 'SvelteKit', tags: ['js', 'node'] },
-  { id: 'remix', label: 'Remix', tags: ['js', 'react', 'node'] },
-  { id: 'astro', label: 'Astro', tags: ['js', 'node'] },
-  { id: 'angular', label: 'Angular', tags: ['js'] },
-  { id: 'solidjs', label: 'Solid.js', tags: ['js'] },
-  { id: 'qwik', label: 'Qwik', tags: ['js'] },
-  { id: 'vitereact', label: 'Vite + React', tags: ['js', 'react'] },
-  { id: 'vitevue', label: 'Vite + Vue', tags: ['js', 'vue'] },
+  { id: 'nextjs', label: 'Next.js', tags: ['js', 'react', 'node'], npmPackages: ['next', 'react', 'react-dom'] },
+  { id: 'nuxt', label: 'Nuxt', tags: ['js', 'vue', 'node'], npmPackages: ['nuxt', 'vue'] },
+  { id: 'sveltekit', label: 'SvelteKit', tags: ['js', 'node'], npmPackages: ['@sveltejs/kit', 'svelte'] },
+  { id: 'remix', label: 'Remix', tags: ['js', 'react', 'node'], npmPackages: ['@remix-run/react', 'react', 'react-dom'] },
+  { id: 'astro', label: 'Astro', tags: ['js', 'node'], npmPackages: ['astro'] },
+  { id: 'angular', label: 'Angular', tags: ['js'], npmPackages: ['@angular/core'] },
+  { id: 'solidjs', label: 'Solid.js', tags: ['js'], npmPackages: ['solid-js'] },
+  { id: 'qwik', label: 'Qwik', tags: ['js'], npmPackages: ['@builder.io/qwik'] },
+  { id: 'vitereact', label: 'Vite + React', tags: ['js', 'react'], npmPackages: ['vite', 'react', 'react-dom'] },
+  { id: 'vitevue', label: 'Vite + Vue', tags: ['js', 'vue'], npmPackages: ['vite', 'vue'] },
 ];
 
 export const webBackendOptions: StackOption[] = [
@@ -48,25 +49,25 @@ export const webBackendOptions: StackOption[] = [
 ];
 
 export const databaseOptions: StackOption[] = [
-  { id: 'postgresql', label: 'PostgreSQL', tags: ['sql'] },
-  { id: 'mysql', label: 'MySQL', tags: ['sql'] },
-  { id: 'sqlite', label: 'SQLite', tags: ['sql'] },
-  { id: 'mongodb', label: 'MongoDB', tags: ['nosql'] },
-  { id: 'redis', label: 'Redis (Cache/DB)', tags: ['nosql'] },
-  { id: 'supabase', label: 'Supabase', tags: ['sql'] },
-  { id: 'neon', label: 'Neon (Serverless Postgres)', tags: ['sql', 'serverless'] },
-  { id: 'planetscale', label: 'PlanetScale (MySQL)', tags: ['sql', 'serverless'] },
-  { id: 'turso', label: 'Turso (SQLite)', tags: ['sql', 'serverless'] },
+  { id: 'postgresql', label: 'PostgreSQL', tags: ['sql'], npmPackages: ['pg'] },
+  { id: 'mysql', label: 'MySQL', tags: ['sql'], npmPackages: ['mysql2'] },
+  { id: 'sqlite', label: 'SQLite', tags: ['sql'], npmPackages: ['sqlite3'] },
+  { id: 'mongodb', label: 'MongoDB', tags: ['nosql'], npmPackages: ['mongodb'] },
+  { id: 'redis', label: 'Redis (Cache/DB)', tags: ['nosql'], npmPackages: ['redis'] },
+  { id: 'supabase', label: 'Supabase', tags: ['sql'], npmPackages: ['@supabase/supabase-js'] },
+  { id: 'neon', label: 'Neon (Serverless Postgres)', tags: ['sql', 'serverless'], npmPackages: ['@neondatabase/serverless'] },
+  { id: 'planetscale', label: 'PlanetScale (MySQL)', tags: ['sql', 'serverless'], npmPackages: ['@planetscale/database'] },
+  { id: 'turso', label: 'Turso (SQLite)', tags: ['sql', 'serverless'], npmPackages: ['@libsql/client'] },
   { id: 'cockroachdb', label: 'CockroachDB', tags: ['sql'] },
   { id: 'dynamodb', label: 'DynamoDB', tags: ['nosql', 'serverless'] },
 ];
 
 export const ormOptions: StackOption[] = [
-  { id: 'prisma', label: 'Prisma', tags: ['js', 'node', 'sql'] },
-  { id: 'drizzle', label: 'Drizzle ORM', tags: ['js', 'node', 'sql'] },
-  { id: 'typeorm', label: 'TypeORM', tags: ['js', 'node', 'sql'] },
-  { id: 'mongoose', label: 'Mongoose', tags: ['js', 'node', 'nosql'] },
-  { id: 'sequelize', label: 'Sequelize', tags: ['js', 'node', 'sql'] },
+  { id: 'prisma', label: 'Prisma', tags: ['js', 'node', 'sql'], npmPackages: ['prisma', '@prisma/client'] },
+  { id: 'drizzle', label: 'Drizzle ORM', tags: ['js', 'node', 'sql'], npmPackages: ['drizzle-orm', 'drizzle-kit'] },
+  { id: 'typeorm', label: 'TypeORM', tags: ['js', 'node', 'sql'], npmPackages: ['typeorm', 'reflect-metadata'] },
+  { id: 'mongoose', label: 'Mongoose', tags: ['js', 'node', 'nosql'], npmPackages: ['mongoose'] },
+  { id: 'sequelize', label: 'Sequelize', tags: ['js', 'node', 'sql'], npmPackages: ['sequelize'] },
   { id: 'sqlalchemy', label: 'SQLAlchemy', tags: ['python', 'sql'] },
   { id: 'gorm', label: 'GORM', tags: ['go', 'sql'] },
   { id: 'hibernate', label: 'Hibernate', tags: ['java', 'sql'] },
@@ -74,38 +75,38 @@ export const ormOptions: StackOption[] = [
 ];
 
 export const authOptions: StackOption[] = [
-  { id: 'nextauth', label: 'Auth.js (NextAuth)', tags: ['js', 'node', 'react'] },
-  { id: 'clerk', label: 'Clerk', tags: ['js', 'react'] },
-  { id: 'supabaseauth', label: 'Supabase Auth', tags: ['js', 'sql'] },
-  { id: 'firebaseauth', label: 'Firebase Auth', tags: ['js', 'nosql'] },
-  { id: 'lucia', label: 'Lucia', tags: ['js', 'node'] },
-  { id: 'betterauth', label: 'Better Auth', tags: ['js', 'node'] },
-  { id: 'kinde', label: 'Kinde', tags: ['js'] },
-  { id: 'workos', label: 'WorkOS', tags: ['js'] },
+  { id: 'nextauth', label: 'Auth.js (NextAuth)', tags: ['js', 'node', 'react'], npmPackages: ['next-auth'] },
+  { id: 'clerk', label: 'Clerk', tags: ['js', 'react'], npmPackages: ['@clerk/nextjs'] },
+  { id: 'supabaseauth', label: 'Supabase Auth', tags: ['js', 'sql'], npmPackages: ['@supabase/supabase-js', '@supabase/ssr'] },
+  { id: 'firebaseauth', label: 'Firebase Auth', tags: ['js', 'nosql'], npmPackages: ['firebase'] },
+  { id: 'lucia', label: 'Lucia', tags: ['js', 'node'], npmPackages: ['lucia', 'oslo'] },
+  { id: 'betterauth', label: 'Better Auth', tags: ['js', 'node'], npmPackages: ['better-auth'] },
+  { id: 'kinde', label: 'Kinde', tags: ['js'], npmPackages: ['@kinde-oss/kinde-auth-nextjs'] },
+  { id: 'workos', label: 'WorkOS', tags: ['js'], npmPackages: ['@workos-inc/authkit-nextjs'] },
 ];
 
 export const stylingOptions: StackOption[] = [
-  { id: 'tailwind', label: 'Tailwind CSS', tags: ['tailwind'] },
-  { id: 'shadcn', label: 'shadcn/ui', tags: ['react', 'tailwind'] },
-  { id: 'radix', label: 'Radix UI', tags: ['react'] },
-  { id: 'antdesign', label: 'Ant Design', tags: ['react'] },
-  { id: 'mantine', label: 'Mantine', tags: ['react'] },
-  { id: 'daisyui', label: 'DaisyUI', tags: ['tailwind'] },
-  { id: 'emotion', label: 'Emotion (CSS-in-JS)', tags: ['react', 'js'] },
+  { id: 'tailwind', label: 'Tailwind CSS', tags: ['tailwind'], npmPackages: ['tailwindcss', 'postcss', 'autoprefixer'] },
+  { id: 'shadcn', label: 'shadcn/ui', tags: ['react', 'tailwind'], npmPackages: ['lucide-react', 'clsx', 'tailwind-merge', 'class-variance-authority'] },
+  { id: 'radix', label: 'Radix UI', tags: ['react'], npmPackages: ['@radix-ui/react-primitives'] },
+  { id: 'antdesign', label: 'Ant Design', tags: ['react'], npmPackages: ['antd'] },
+  { id: 'mantine', label: 'Mantine', tags: ['react'], npmPackages: ['@mantine/core', '@mantine/hooks'] },
+  { id: 'daisyui', label: 'DaisyUI', tags: ['tailwind'], npmPackages: ['daisyui'] },
+  { id: 'emotion', label: 'Emotion (CSS-in-JS)', tags: ['react', 'js'], npmPackages: ['@emotion/react', '@emotion/styled'] },
   { id: 'cssmodules', label: 'CSS Modules', tags: [] },
-  { id: 'unocss', label: 'UnoCSS', tags: ['tailwind'] },
+  { id: 'unocss', label: 'UnoCSS', tags: ['tailwind'], npmPackages: ['unocss'] },
 ];
 
 export const stateOptions: StackOption[] = [
-  { id: 'zustand', label: 'Zustand', tags: ['react', 'js'] },
-  { id: 'redux', label: 'Redux Toolkit', tags: ['react', 'js'] },
-  { id: 'jotai', label: 'Jotai', tags: ['react', 'js'] },
+  { id: 'zustand', label: 'Zustand', tags: ['react', 'js'], npmPackages: ['zustand'] },
+  { id: 'redux', label: 'Redux Toolkit', tags: ['react', 'js'], npmPackages: ['@reduxjs/toolkit', 'react-redux'] },
+  { id: 'jotai', label: 'Jotai', tags: ['react', 'js'], npmPackages: ['jotai'] },
   { id: 'context', label: 'React Context', tags: ['react'] },
-  { id: 'tanstackquery', label: 'TanStack Query', tags: ['react', 'js'] },
-  { id: 'swr', label: 'SWR', tags: ['react', 'js'] },
-  { id: 'valtio', label: 'Valtio', tags: ['react', 'js'] },
-  { id: 'recoil', label: 'Recoil', tags: ['react', 'js'] },
-  { id: 'xstate', label: 'XState', tags: ['js'] },
+  { id: 'tanstackquery', label: 'TanStack Query', tags: ['react', 'js'], npmPackages: ['@tanstack/react-query'] },
+  { id: 'swr', label: 'SWR', tags: ['react', 'js'], npmPackages: ['swr'] },
+  { id: 'valtio', label: 'Valtio', tags: ['react', 'js'], npmPackages: ['valtio'] },
+  { id: 'recoil', label: 'Recoil', tags: ['react', 'js'], npmPackages: ['recoil'] },
+  { id: 'xstate', label: 'XState', tags: ['js'], npmPackages: ['xstate', '@xstate/react'] },
 ];
 
 export const getWebConfigItems = (tier: 'hobbyist' | 'production'): ConfigItem[] => [

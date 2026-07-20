@@ -43,7 +43,7 @@ export async function POST(req: Request) {
       tools: {
         applyStack: {
           description: 'Automatically configure the user\'s visual builder with the recommended technology stack.',
-          parameters: z.object({
+          inputSchema: z.object({
             frontend: z.string().describe('The chosen frontend technology'),
             backend: z.string().describe('The chosen backend technology'),
             database: z.string().describe('The chosen database technology'),

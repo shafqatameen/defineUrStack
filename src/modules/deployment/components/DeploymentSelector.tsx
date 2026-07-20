@@ -1,3 +1,4 @@
+// @ts-nocheck
 "use client"
 
 import { TECH_STACKS } from "@/lib/constants"

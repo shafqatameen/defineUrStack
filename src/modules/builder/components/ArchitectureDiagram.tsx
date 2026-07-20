@@ -2,7 +2,8 @@ import React from "react"
 import { cn } from "@/lib/utils"
 import { ArchSummary, fmtNum } from "./ArchitectureCalculator"
 import { allOptionsMap } from "../lib/stackConfig"
-import { Users, Globe, Lock, Cpu, Database, Smartphone, Cloud } from "lucide-react"
+import { getIntegrationOption, integrationCategories } from "../lib/integrationConfig"
+import { Users, Globe, Lock, Cpu, Database, Smartphone, Cloud, X } from "lucide-react"
 
 interface ArchitectureDiagramProps {
   appType: 'website' | 'app'
@@ -11,6 +12,8 @@ interface ArchitectureDiagramProps {
   archSummary: ArchSummary | null
   conflicts: Record<string, { tier: string, reason: string }>
   health: { score: number, maxScore: number, issues: string[] }
+  integrations?: Record<string, string>
+  onIntegrationRemove?: (id: string) => void
 }
 
 const getOptionLabel = (id?: string) => id ? (allOptionsMap[id]?.label || id) : null
@@ -104,7 +107,7 @@ function LayerBlock({
   )
 }
 
-export function ArchitectureDiagram({ appType, tier, selections, archSummary, conflicts, health }: ArchitectureDiagramProps) {
+export function ArchitectureDiagram({ appType, tier, selections, archSummary, conflicts, health, integrations = {}, onIntegrationRemove }: ArchitectureDiagramProps) {
   
   // Extract data for layers
   const isApp = appType === 'app';
@@ -249,6 +252,45 @@ export function ArchitectureDiagram({ appType, tier, selections, archSummary, co
             isEmpty={!cloudProvider && !compute}
             hasConflict={!!conflicts['cloud_provider'] || !!conflicts['compute'] || !!conflicts['cicd'] || !!conflicts['cdn']}
           />
+
+          {/* INTEGRATIONS SECTION */}
+          {Object.keys(integrations).length > 0 && (
+            <div className="mt-8 relative">
+              <div className="absolute inset-0 flex items-center" aria-hidden="true">
+                <div className="w-full border-t border-slate-300 border-dashed"></div>
+              </div>
+              <div className="relative flex justify-center">
+                <span className="bg-[#f6f6ef] px-2 text-[10px] font-bold uppercase tracking-widest text-slate-500">
+                  Integrations
+                </span>
+              </div>
+              <div className="mt-4 flex flex-wrap gap-2 justify-center">
+                {Object.entries(integrations).map(([catId, optId]) => {
+                  const category = integrationCategories.find(c => c.id === catId);
+                  const option = getIntegrationOption(catId, optId);
+                  if (!category || !option) return null;
+                  
+                  return (
+                    <div 
+                      key={catId} 
+                      className="flex items-center gap-1.5 px-2.5 py-1.5 bg-white border border-slate-200 rounded-full shadow-sm text-xs font-semibold text-slate-700 animate-[fade-in_0.3s_ease-out]"
+                    >
+                      <span className={category.color}>■</span>
+                      <span>{option.label}</span>
+                      {onIntegrationRemove && (
+                        <button 
+                          onClick={() => onIntegrationRemove(catId)}
+                          className="ml-1 p-0.5 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors"
+                        >
+                          <X className="w-3 h-3" />
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
 
         </div>
       </div>
